@@ -1,0 +1,9 @@
+Leaflet 1.9.4 (stable), BSD-2-Clause license; see LICENSE.
+Source: https://registry.npmjs.org/leaflet/1.9.4
+API: https://leafletjs.com/reference-1.9.4.html
+Downloaded package integrity checked against npm dist.integrity (SHA-512).
+Only distributable library files, map images and license were copied.
+
+OpenStreetMap tile requests happen only after the user loads the map.
+Attribution must remain visible. No offline tile prefetch or bulk download.
+https://operations.osmfoundation.org/policies/tiles/

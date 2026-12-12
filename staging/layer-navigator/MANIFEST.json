@@ -1,0 +1,282 @@
+{
+  "package": "rc-silesia-expanded",
+  "release": {
+    "channel": "staging-preview",
+    "id": "parity-20261212",
+    "baseline": "03a7fdd1232c",
+    "frontendStatus": "migrated-preview"
+  },
+  "scope": "STAGING_PREVIEW / NOT_PRODUCTION_READY. Frontend migration only; not formal adoption or accessibility certification.",
+  "files": [
+    {
+      "path": "app.js",
+      "bytes": 133298,
+      "sha256": "95044f0323ae90527109c7642e785a8a313a2665b56ff27bf5b2ebef83dc6cfa"
+    },
+    {
+      "path": "assets/docs/Porozumienie_ramowe_RC_Silesia_SOB_D1-D14_ze_statutami_i_analiza.pdf",
+      "bytes": 734654,
+      "sha256": "ca81f9d13e25acfb87253d262584f63a20cd685d6e481db1de54d6b259d9e8c5"
+    },
+    {
+      "path": "assets/docs/RC_Silesia_Statut_Final.docx",
+      "bytes": 50054,
+      "sha256": "87666b933611d6d15a7a02fd57835e7ca2dabb4a851a29acf9ac8959c91c914d"
+    },
+    {
+      "path": "assets/img/peace-pole-krakow-rotary-card.webp",
+      "bytes": 142552,
+      "sha256": "8c456c7d9247a272c032b735aecf25fc102ea633872e59682ee26dfb5eaad3ef"
+    },
+    {
+      "path": "assets/img/raymundo-farewell-event-poster-card.webp",
+      "bytes": 186998,
+      "sha256": "b6b6c0cc9b9838b2f5e9179a84d4beac1eb000c563d684eeb08be3e40840bfe4"
+    },
+    {
+      "path": "assets/img/raymundo-farewell-rotary-silesia-card.webp",
+      "bytes": 90524,
+      "sha256": "c2226d2d71e9fbe68285156412d681ff5e9fc0bde9c6595aa95b170dcf441fe7"
+    },
+    {
+      "path": "assets/img/rc-silesia-anna-magdalena-kaleniak-2026-03-31-card.webp",
+      "bytes": 35526,
+      "sha256": "0fd67aff06007aeb85b1e1268cccbdd7e721068d2a1c96a15055af3c0d8b332b"
+    },
+    {
+      "path": "assets/img/rc-silesia-ewa-bogdan-uliasz-2026-04-28-card.webp",
+      "bytes": 32102,
+      "sha256": "b76891cfdfa712eee445252bf0962f93395eae1e864d2f8229ff4757c3156c6a"
+    },
+    {
+      "path": "assets/img/rc-silesia-iwona-plodzien-2026-05-19-card.webp",
+      "bytes": 38756,
+      "sha256": "ef93a77405feaa26a0ad67a0ea538c824cf0cce2c10e8b9136f0aa7f6c624bcd"
+    },
+    {
+      "path": "assets/img/rc-silesia-jazz-tv-2026-03-24-card.webp",
+      "bytes": 39698,
+      "sha256": "b094f54e376ec37ff827b1539099dd29c6fc87266ecd774a710d44018d6247f7"
+    },
+    {
+      "path": "assets/img/rc-silesia-michal-krysa-2026-03-17-card.webp",
+      "bytes": 29852,
+      "sha256": "58e796421c004ec9a1ecf299087255add2d53f24d1632a5b7a294780ac3f162f"
+    },
+    {
+      "path": "assets/img/rc-silesia-mikrokrazenie-przemyslaw-marcyniak-2026-03-03-card.webp",
+      "bytes": 33652,
+      "sha256": "937ab61fd69eaa1a919105755148c095037490a72103967bdc9706b21a971f2e"
+    },
+    {
+      "path": "assets/img/rc-silesia-sebastian-owczarski-2026-04-14-card.webp",
+      "bytes": 52058,
+      "sha256": "6cc380a0501fd3413b5ef7e93ffe709d80d133c00d9d8024759a53b79acda58b"
+    },
+    {
+      "path": "assets/img/rc-silesia-twin-club-certificate-bursa-tophane-2026-06-06-card.webp",
+      "bytes": 26122,
+      "sha256": "713a54b18188e8b1aae1d12ae7ab514f57a3a10cb67b89fb50fa8c336f73b319"
+    },
+    {
+      "path": "assets/img/religa-golf-cup-vii-2026-06-13-card.webp",
+      "bytes": 46262,
+      "sha256": "9e2c62c31fa9717e4a117bf46c511c8ea49e260d11b89be9c0fd670214778496"
+    },
+    {
+      "path": "assets/img/rotary-for-planet-group-linden-2026-06-03-card.webp",
+      "bytes": 286430,
+      "sha256": "8db8d1a3c0a7aa99df775e5d9e1104943a7f0ab159131107db69d4f0bad97211"
+    },
+    {
+      "path": "assets/img/rotary-for-planet-linden-2026-06-03-card.webp",
+      "bytes": 76486,
+      "sha256": "295b9dcf4968819119945677f509ff2ada40f03aa66cd11571393982c4410fe3"
+    },
+    {
+      "path": "assets/img/rotary-for-planet-startujemy-dla-planety-2026-06-02-card.webp",
+      "bytes": 36584,
+      "sha256": "31ff77912acc75b09c621218f046d7f50cb51ba10b0cc5ad4d70f4d1906c76a6"
+    },
+    {
+      "path": "assets/img/rotary-rc-silesia-logo.png",
+      "bytes": 28281,
+      "sha256": "f4e1300c21a1afbe54ce58b2561ca8d39a145104ba4d648194b6c2c59ad85341"
+    },
+    {
+      "path": "assets/img/rotary-service-handover-2026-06-25-card.webp",
+      "bytes": 196348,
+      "sha256": "564fa2d689c326687b9907c18eb53fbd8ee345dff04b72f0d2b4697ba1905709"
+    },
+    {
+      "path": "assets/img/rye-international-group-flags-card.webp",
+      "bytes": 137560,
+      "sha256": "aa68d6b4b92b99a059aeb59c5c1578864628beaee4a51b2449a98ee5a6bf5dd6"
+    },
+    {
+      "path": "assets/img/rye-rotary-youth-exchange-promo-card.webp",
+      "bytes": 102580,
+      "sha256": "08e859698b57c95459b6c4356cb34b56c8e404424684451fbcaf2b314d9f533a"
+    },
+    {
+      "path": "assets/img/rye-welcome-students-katowice-airport-card.webp",
+      "bytes": 73092,
+      "sha256": "504e691f173c6b488d192bf08c3d8d6d19cfa0d67792cb718589c5e4fb0c82a0"
+    },
+    {
+      "path": "assets/img/sob-rc-silesia-cooperation-agreement-card.webp",
+      "bytes": 47504,
+      "sha256": "560edb10f75d1b7b010f1b4c669d467d06238f04f87bcc7a1961a6b8e2384843"
+    },
+    {
+      "path": "assets/video/rc-silesia-w-dzialaniu-rotary-for-planet-2026-06-03.mp4",
+      "bytes": 6887399,
+      "sha256": "b8c3a47396f69ce36d0fc73e8742775434b643afa3e0f4ecb9ce35f623c2403e"
+    },
+    {
+      "path": "build-manifest.cjs",
+      "bytes": 1839,
+      "sha256": "1fe43ed27f07d1573713cfffa5157eace634eed2e3d411647a3ca8f324d5f304"
+    },
+    {
+      "path": "checks.cjs",
+      "bytes": 13753,
+      "sha256": "773679c850b014bdc2a737fbb19d12c26f8292e3ba9b5588ff4453c48946d47b"
+    },
+    {
+      "path": "club-content.js",
+      "bytes": 17502,
+      "sha256": "b117193787b631415fc3f97675313e54df9c4b8aaedf656b845122242538b138"
+    },
+    {
+      "path": "club.css",
+      "bytes": 6781,
+      "sha256": "37c24cb1495ff034e63adc66d14569271d81a12b6ed7b9dcacf564fd8feb8a34"
+    },
+    {
+      "path": "experience.js",
+      "bytes": 1591,
+      "sha256": "dd33e6a0f3a7e19882cab2f137907263aa9792f2289e496afd916153aa42b189"
+    },
+    {
+      "path": "feature-data.js",
+      "bytes": 50035,
+      "sha256": "8a0cffc3125d0222bf6932d6f6c977b01f1678c649aa2f4e36ac5ea0616326bc"
+    },
+    {
+      "path": "index.html",
+      "bytes": 12414,
+      "sha256": "1457d7d2f686481c468256128b119938b8ffa061625bd578d8d35ce9f6ee7342"
+    },
+    {
+      "path": "interactive.css",
+      "bytes": 7614,
+      "sha256": "f1469a584c728b071f6519ed7b29a4f4667a19db6354bfbcb12c2935e5684184"
+    },
+    {
+      "path": "interactive.js",
+      "bytes": 25726,
+      "sha256": "89c323ad0d625b93a9bbb7287b7465bf3e4d3944bf77bda459abea0a44536e73"
+    },
+    {
+      "path": "materials.js",
+      "bytes": 61038,
+      "sha256": "223e7db08613d000fb71456a78cf728f35f54d80e10a8bcbd3b5574f1fa19a5c"
+    },
+    {
+      "path": "navigation.js",
+      "bytes": 2339,
+      "sha256": "b86e871e0e724364c6718b847de8aa9afd65bbcdfdb209376ca332072addb3e5"
+    },
+    {
+      "path": "newsletter.html",
+      "bytes": 40377,
+      "sha256": "560d0e4a1d2a296160585c47bf18fed455b149fa1f2531155f017ffef6c8c0e1"
+    },
+    {
+      "path": "organization.js",
+      "bytes": 21161,
+      "sha256": "314dc52f5f66a3be002f9cb3f2617892f28195fe7e39e44157d9427c4fff6402"
+    },
+    {
+      "path": "planting-data.js",
+      "bytes": 455,
+      "sha256": "d88cbd4a1fd711452dffad9ccba64dd04cf7c57b1e882bee856867d9d0044b03"
+    },
+    {
+      "path": "planting-map.js",
+      "bytes": 9586,
+      "sha256": "63ff06b9f41f24f0318fef02c2cce00d36b9b52d01a4718cd8a165e9ba352b73"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2921,
+      "sha256": "ca9ee43cedcb7169a4b13b1722e27dcc585941a70ad78076e230e3da85f0ba10"
+    },
+    {
+      "path": "release.js",
+      "bytes": 203,
+      "sha256": "9930391c401269cc9172e58a7a1533f0d58c9491dbccf2909ca5a98cd4def816"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 26,
+      "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 21058,
+      "sha256": "c4c3aa6544cdee6edd6181631ebbb119d4d0deb73e0ee57170613b235847538f"
+    },
+    {
+      "path": "vendor/leaflet/images/layers-2x.png",
+      "bytes": 1259,
+      "sha256": "066daca850d8ffbef007af00b06eac0015728dee279c51f3cb6c716df7c42edf"
+    },
+    {
+      "path": "vendor/leaflet/images/layers.png",
+      "bytes": 696,
+      "sha256": "1dbbe9d028e292f36fcba8f8b3a28d5e8932754fc2215b9ac69e4cdecf5107c6"
+    },
+    {
+      "path": "vendor/leaflet/images/marker-icon-2x.png",
+      "bytes": 2464,
+      "sha256": "00179c4c1ee830d3a108412ae0d294f55776cfeb085c60129a39aa6fc4ae2528"
+    },
+    {
+      "path": "vendor/leaflet/images/marker-icon.png",
+      "bytes": 1466,
+      "sha256": "574c3a5cca85f4114085b6841596d62f00d7c892c7b03f28cbfa301deb1dc437"
+    },
+    {
+      "path": "vendor/leaflet/images/marker-shadow.png",
+      "bytes": 618,
+      "sha256": "264f5c640339f042dd729062cfc04c17f8ea0f29882b538e3848ed8f10edb4da"
+    },
+    {
+      "path": "vendor/leaflet/leaflet.css",
+      "bytes": 14145,
+      "sha256": "337bfca5cabd03b39815b2700febe2b3b7edf55921c59cd49f88ecb328212303"
+    },
+    {
+      "path": "vendor/leaflet/leaflet.js",
+      "bytes": 147552,
+      "sha256": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a"
+    },
+    {
+      "path": "vendor/leaflet/leaflet.js.map",
+      "bytes": 225544,
+      "sha256": "600a10dc5cd110de0699510d322afcbe01c7ca90b4c5f48adc20314c70aac753"
+    },
+    {
+      "path": "vendor/leaflet/LICENSE",
+      "bytes": 1369,
+      "sha256": "bbc959aaef7488b38942e7f05cfd1244351f8bce54261951ea17dd7cf60f894b"
+    },
+    {
+      "path": "vendor/leaflet/NOTICE.txt",
+      "bytes": 501,
+      "sha256": "63cfbc6fab884160902bc16f988d4d20d7de88563db09d59bbec2ecf37bc7c65"
+    }
+  ]
+}

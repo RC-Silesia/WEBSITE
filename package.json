@@ -6,10 +6,11 @@
   "scripts": {
     "check:js": "node --check assets/js/script.js",
     "check:staging-preview": "node scripts/staging-preview-check.mjs",
+    "check:navigator": "node staging/layer-navigator/checks.cjs",
     "check:runtime:v1.5.34": "node scripts/check-website-v1-5-34-runtime.mjs",
     "check:wcag:static": "node scripts/wcag-static-check.mjs",
     "check:governance": "npm run check:js && npm run check:staging-preview && npm run check:wcag:static",
-    "ci:gates": "npm run check:governance",
+    "ci:gates": "npm run check:governance && npm run check:navigator",
     "newsletter": "node scripts/generate-newsletter.js",
     "optimize": "node scripts/optimize.js",
     "optimize:clean": "node scripts/optimize.js --clean"

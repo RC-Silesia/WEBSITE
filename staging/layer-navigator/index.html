@@ -1,119 +1,215 @@
 <!doctype html>
 <html lang="pl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mapa warstw RC Silesia | staging</title>
-  <meta name="description" content="Przestrzenna mapa nawigacji po publicznych treściach stagingu RC Silesia.">
-  <meta name="robots" content="noindex,nofollow,noarchive">
-  <link rel="canonical" href="https://rc-silesia.github.io/WEBSITE/staging/layer-navigator/">
-  <link rel="icon" href="../../assets/img/rotary-moe-r-rev.png" type="image/png">
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=1.5.126">
-  <style>
-    .staging-banner {
-      background: #7a1f1f;
-      color: #fff;
-      font-weight: 700;
-      padding: 0.85rem 1rem;
-      text-align: center;
-    }
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RC Silesia | Mapa klubu</title>
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="rcs:status" content="STAGING_PREVIEW / NOT_PRODUCTION_READY" />
+    <meta name="description" content="Roboczy Navigator Rotary Club Silesia: programy Rotary, wymiana młodzieży, wydarzenia, galeria, dokumenty i kontakt." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:title" content="RC Silesia | Mapa klubu" />
+    <meta property="og:description" content="Programy, wydarzenia, wymiana młodzieży i materiały Rotary Klub Silesia. Lokalna wersja robocza." />
+    <meta property="og:image" content="./assets/img/rotary-rc-silesia-logo.png" />
+    <meta property="og:image:alt" content="Rotary Klub Silesia" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="RC Silesia | Mapa klubu" />
+    <meta name="twitter:description" content="Programy, wydarzenia i materiały Rotary Klub Silesia. Wersja robocza." />
+    <meta name="twitter:image" content="./assets/img/rotary-rc-silesia-logo.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Rotary Klub Silesia","email":"silesia@rotary.org.pl","address":{"@type":"PostalAddress","streetAddress":"ul. Golfowa 2","addressLocality":"Mikołów","addressCountry":"PL"}}</script>
+    <link rel="icon" href="./assets/img/rotary-rc-silesia-logo.png" />
+    <link rel="stylesheet" href="./styles.css?v=c4c3aa6544cd" />
+    <link rel="stylesheet" href="./club.css?v=37c24cb1495f" />
+    <link rel="stylesheet" href="./interactive.css?v=f1469a584c72" />
+  </head>
+  <body>
+    <noscript><section class="script-fallback"><h1>Rotary Klub Silesia</h1><p>Skrypty są wyłączone.</p><nav aria-label="Materiały bez skryptów"><a href="https://rc-silesia.github.io/WEBSITE/staging/index.html">Pełna strona źródłowa RC Silesia</a><a href="./newsletter.html">Newsletter</a><a href="./assets/docs/RC_Silesia_Statut_Final.docx" download>Statut DOCX</a><a href="./assets/docs/Porozumienie_ramowe_RC_Silesia_SOB_D1-D14_ze_statutami_i_analiza.pdf" download>Porozumienie ramowe PDF</a><a href="mailto:silesia@rotary.org.pl">silesia@rotary.org.pl</a></nav></section></noscript>
+    <a class="skip-link" href="#main">Przejdź do treści</a>
 
-    .staging-banner p {
-      margin: 0;
-    }
-  </style>
-</head>
-<body class="layer-route-body">
-  <a class="skip-link" href="#layer-start">Przejdź do mapy warstw</a>
-  <div class="staging-banner" role="note">
-    <p>Wersja robocza / staging. Mapa warstw jest prototypem nawigacji po publicznych treściach RC Silesia.</p>
-  </div>
-  <div class="top-bar" aria-label="Informacje kontaktowe i media społecznościowe">
-    <div class="top-bar__inner">
-      <span class="top-bar__identity">RC Silesia | Górny Śląsk | Rotary District 2231 <span class="top-bar__registry">KRS 0001161058 | NIP 6351874727 | REGON 541208196</span></span>
-      <a class="top-support" href="../index.html#wsparcie">Wesprzyj</a>
-      <a class="top-newsletter" href="../../newsletter-preview.html">Newsletter RCS</a>
-      <nav class="top-social" aria-label="Social media">
-        <a href="https://www.facebook.com/p/Rotary-Club-Silesia-61569752879280/">Facebook</a>
-        <a href="mailto:silesia@rotary.org.pl">silesia@rotary.org.pl</a>
-      </nav>
-    </div>
-  </div>
-  <header class="site-header">
-    <a class="brand" href="../index.html#start" aria-label="RC Silesia - strona główna">
-      <picture class="brand-logo">
-        <source media="(max-width: 600px)" srcset="../../assets/img/rotary-rc-silesia-logo-sm.webp" type="image/webp">
-        <source media="(max-width: 600px)" srcset="../../assets/img/rotary-rc-silesia-logo-sm.png" type="image/png">
-        <source srcset="../../assets/img/rotary-rc-silesia-logo.webp" type="image/webp">
-        <img class="brand-logo__image" src="../../assets/img/rotary-rc-silesia-logo.png" width="240" height="124" alt="Rotary Klub Silesia - logo, Dystrykt 2231">
-      </picture>
-    </a>
-    <button class="nav-toggle nav-toggle--layer-map" type="button" aria-expanded="false" aria-pressed="false" aria-controls="layer-map" aria-label="Otwórz Mapę Warstw" title="Mapa Warstw">
-      <span></span><span></span><span></span>
-      <span class="sr-only">Otwórz Mapę Warstw</span>
-      <span class="nav-toggle__label" aria-hidden="true">Mapa Warstw</span>
-    </button>
-    <div class="header-layer-controls" data-layer-header-controls aria-label="Nawigacja kontekstowa Mapy Warstw"></div>
-    <nav id="site-nav" class="site-nav" aria-label="Menu główne" hidden>
-      <a href="../index.html#start">Strona staging</a>
-      <a href="../index.html#o-klubie">Klub</a>
-      <a href="../index.html#planet">ROTARY for PLANET</a>
-      <a href="../index.html#dokumenty">Dokumenty</a>
-      <a href="../index.html#wsparcie">Wsparcie</a>
-      <a class="nav-cta" href="../index.html#kontakt">Kontakt</a>
-    </nav>
-  </header>
+    <div class="app-shell">
+      <header class="app-header">
+        <a class="brand-lockup" href="#home" data-action="navigate" data-node-id="home" aria-label="RC Silesia - strona główna">
+          <img class="club-logo" src="./assets/img/rotary-rc-silesia-logo.png" width="480" height="248" alt="Rotary Klub Silesia, Dystrykt 2231" />
+          <span class="brand-product">Layer Navigator</span>
+        </a>
 
-  <main
-    id="layer-start"
-    class="layer-route-main"
-    data-layer-navigator
-    data-source-base="../"
-    data-root-base="../../"
-  ></main>
+        <nav class="top-actions" aria-label="Nawigacja główna">
+          <button class="icon-button" type="button" data-action="back" title="Wróć">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+            <span>Wróć</span>
+          </button>
+          <button class="icon-button" type="button" data-action="home" title="Home">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 11l8-7 8 7" />
+              <path d="M6 10v10h12V10" />
+              <path d="M10 20v-6h4v6" />
+            </svg>
+            <span>Home</span>
+          </button>
+          <button class="icon-button" type="button" data-action="higher" title="Wyżej">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 19V5" />
+              <path d="M6 11l6-6 6 6" />
+            </svg>
+            <span>Wyżej</span>
+          </button>
+          <button class="icon-button" type="button" data-action="map" title="Mapa Warstw" aria-controls="layerMap" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6z" />
+              <path d="M9 4v14" />
+              <path d="M15 6v14" />
+            </svg>
+            <span>Mapa</span>
+          </button>
+          <button class="icon-button" type="button" data-action="panel" title="Panel" aria-controls="controlPanel" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16" />
+              <path d="M4 12h16" />
+              <path d="M4 19h16" />
+            </svg>
+            <span>Panel</span>
+          </button>
+        </nav>
+      </header>
 
-  <footer class="site-footer">
-    <div>
-      <strong>RC Silesia</strong>
-      <p>Regionalny klub Rotary na Górnym Śląsku, z siedzibą w Mikołowie.</p>
-      <a href="../index.html#galeria">Galeria działań</a>
-      <a href="../index.html#spotkania">Kalendarium</a>
-      <a href="../../newsletter-preview.html">Newsletter tygodniowy</a>
-    </div>
-    <div>
-      <strong>Kontakt</strong>
-      <a href="mailto:silesia@rotary.org.pl">silesia@rotary.org.pl</a>
-      <span>ul. Golfowa 2, 43-190 Mikołów</span>
-    </div>
-    <div>
-      <strong>Dane formalne</strong>
-      <span>KRS 0001161058</span>
-      <span>NIP 6351874727</span>
-      <span>REGON 541208196</span>
-      <a href="../index.html#dane">Dane formalne</a>
-      <a href="../../assets/docs/RC_Silesia_Statut_Final.docx" download>Statut RC Silesia - pobierz DOCX</a>
-      <a href="../../privacy.html" data-privacy-link>Polityka prywatności - wersja robocza</a>
-    </div>
-    <div>
-      <strong>Rotary</strong>
-      <span>Rotary International</span>
-      <span>Rotary Polska / Dystrykt 2231</span>
-      <a href="../index.html#zasady-rotary">Zasady Rotary</a>
-      <span class="demo-note">Publiczna wersja demonstracyjna - treści, dokumenty i funkcje wymagają zatwierdzenia przed publikacją produkcyjną.</span>
-    </div>
-  </footer>
+      <div class="workspace">
+        <aside class="layer-map" id="layerMap" aria-label="Mapa Warstw">
+          <div class="panel-heading">
+            <h2>Mapa Warstw</h2>
+            <button class="close-button" type="button" data-action="close-map" title="Zamknij mapę">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12" />
+                <path d="M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+          <div id="mapTree" class="map-tree"></div>
+          <div id="mapRelated" class="map-related"></div>
+        </aside>
 
-  <section class="privacy-notice" data-privacy-notice role="region" aria-label="Informacja o prywatności i cookies" hidden>
-    <div class="privacy-notice__inner">
-      <p class="privacy-notice__text">Ta wersja demonstracyjna nie ładuje zewnętrznych treści społecznościowych bez kliknięcia użytkownika.</p>
-      <div class="privacy-notice__actions">
-        <button class="button primary" type="button" data-privacy-accept>Rozumiem</button>
-        <a class="button secondary" href="../../privacy.html" data-privacy-link>Polityka prywatności</a>
+        <main id="main" class="main-surface" tabindex="-1">
+          <nav id="breadcrumb" class="breadcrumb" aria-label="Ścieżka"></nav>
+          <section id="frequentSection" class="frequent-section" aria-label="Często używane"></section>
+          <section id="contentView" class="content-view"></section>
+          <p class="release-note" data-release-note>Wersja robocza rozszerzona · <code>2026-12-12</code></p>
+          <aside class="privacy-notice" id="privacyNotice" aria-label="Informacja o prywatności" hidden>
+            <p>Treści serwisów zewnętrznych wczytują się dopiero po kliknięciu. Dane układu są przechowywane lokalnie w tej przeglądarce.</p>
+            <div class="node-actions"><a href="#privacy" data-action="navigate" data-node-id="privacy">Prywatność strony</a><button type="button" class="plain-button" data-acknowledge-privacy>Rozumiem</button></div>
+          </aside>
+          <footer class="club-footer">
+            <strong>Rotary Klub Silesia</strong>
+            <p>ul. Golfowa 2, Mikołów · KRS 0001161058</p>
+            <nav aria-label="Nawigacja stopki">
+              <a href="#privacy" data-action="navigate" data-node-id="privacy">Prywatność</a>
+              <a href="#policies" data-action="navigate" data-node-id="policies">Polityki i standardy</a>
+              <a href="#documents-policies" data-action="navigate" data-node-id="documents-policies">Dokumenty</a>
+              <a href="#contact" data-action="navigate" data-node-id="contact">Kontakt</a>
+              <a href="#newsletter" data-action="navigate" data-node-id="newsletter">Newsletter</a>
+            </nav>
+            <a href="mailto:silesia@rotary.org.pl">silesia@rotary.org.pl</a>
+          </footer>
+        </main>
+
+        <aside class="control-panel" id="controlPanel" aria-label="Panel">
+          <div class="panel-heading">
+            <h2 tabindex="-1">Panel</h2>
+            <button class="close-button" type="button" data-action="close-panel" title="Zamknij panel">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12" />
+                <path d="M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="panel-group">
+            <h3>Układ i podpowiedzi</h3>
+            <label class="switch-row">
+              <input type="checkbox" id="settingAdaptive" />
+              <span>Dostosowuj układ do mojego użycia</span>
+            </label>
+            <label class="switch-row">
+              <input type="checkbox" id="settingSuggestions" />
+              <span>Pokazuj podpowiedzi edukacyjne</span>
+            </label>
+            <label class="switch-row">
+              <input type="checkbox" id="settingFrequent" />
+              <span>Pokazuj często używane</span>
+            </label>
+            <label class="switch-row">
+              <input type="checkbox" id="settingAutoExpand" />
+              <span>Otwieraj często używane gałęzie</span>
+            </label>
+            <p class="privacy-note">Układ uczy się lokalnie w tej przeglądarce. Dane lokalnej adaptacji nie są wysyłane na serwer.</p>
+            <button class="plain-button" type="button" data-action="reset-adaptive">Resetuj dane adaptacji</button>
+          </div>
+
+          <div class="panel-group">
+            <h3>Prywatność i ulepszanie interfejsu</h3>
+            <label class="switch-row">
+              <input type="checkbox" id="settingAnalytics" />
+              <span>Pomagaj ulepszać interfejs przez anonimowe dane użycia</span>
+            </label>
+            <p class="privacy-note">Dane są agregowane i nie służą do identyfikacji użytkownika. Nie są zbierane treści formularzy, imiona, adresy e-mail ani dane członkowskie.</p>
+            <details class="quiet-details">
+              <summary>Co jest zbierane?</summary>
+              <p>Zliczenia użycia sekcji, Mapy Warstw, przycisków Home/Wróć/Wyżej, podpowiedzi edukacyjnych oraz uogólnione przedziały czasu kontaktu z sekcją.</p>
+            </details>
+            <button class="plain-button" type="button" data-action="reset-analytics">Usuń lokalne dane analityczne</button>
+            <div id="uxDashboard" class="ux-dashboard"></div>
+          </div>
+
+          <div class="panel-group layer-demographic-settings">
+            <h3>Dobrowolne dane do poprawy dostępności</h3>
+            <p>Te informacje pomagają sprawdzić, czy układ strony jest czytelny dla różnych grup użytkowników. Podanie danych jest dobrowolne.</p>
+            <label class="switch-row">
+              <input type="checkbox" id="settingDemographics" />
+              <span>Dołącz dobrowolne dane demograficzne do anonimowej analizy UX</span>
+            </label>
+            <div id="demographicFields" class="demographic-fields" hidden>
+              <label>
+                Przedział wieku
+                <select id="settingAge">
+                  <option value="prefer_not_to_say">Nie chcę podawać</option>
+                  <option value="18_24">18-24</option>
+                  <option value="25_34">25-34</option>
+                  <option value="35_44">35-44</option>
+                  <option value="45_54">45-54</option>
+                  <option value="55_64">55-64</option>
+                  <option value="65_plus">65+</option>
+                </select>
+              </label>
+              <label>
+                Płeć / identyfikacja
+                <select id="settingGender">
+                  <option value="prefer_not_to_say">Nie chcę podawać</option>
+                  <option value="woman">Kobieta</option>
+                  <option value="man">Mężczyzna</option>
+                  <option value="another_or_self_described">Inna / nieujęta powyżej</option>
+                </select>
+              </label>
+              <button class="plain-button" type="button" data-action="reset-demographics">Usuń dobrowolne dane demograficzne</button>
+            </div>
+            <p id="demographicReconfirm" class="privacy-note" hidden>Czy nadal chcesz dołączać dobrowolne dane demograficzne do anonimowej analizy UX?</p>
+            <p class="privacy-note">Nie używamy wieku ani płci do zmiany Twojego indywidualnego układu strony.</p>
+          </div>
+        </aside>
       </div>
     </div>
-  </section>
 
-  <script src="../../assets/js/layer-navigator.js?v=1.5.98"></script>
-  <script src="../../assets/js/script.js?v=1.5.126"></script>
-</body>
+    <script src="./release.js?v=9930391c4012"></script>
+    <script src="./materials.js?v=223e7db08613"></script>
+    <script src="./club-content.js?v=b117193787b6"></script>
+    <button class="back-to-top" type="button" title="Wróć na górę" aria-label="Wróć na górę" hidden>↑</button>
+    <script src="./navigation.js?v=b86e871e0e72"></script>
+    <script src="./experience.js?v=dd33e6a0f3a7"></script>
+    <script src="./planting-data.js?v=d88cbd4a1fd7"></script>
+    <script src="./planting-map.js?v=63ff06b9f41f"></script>
+    <script src="./feature-data.js?v=8a0cffc3125d"></script>
+    <script src="./interactive.js?v=89c323ad0d62"></script>
+    <script src="./organization.js?v=314dc52f5f66"></script>
+    <script src="./app.js?v=95044f0323ae"></script>
+  </body>
 </html>
