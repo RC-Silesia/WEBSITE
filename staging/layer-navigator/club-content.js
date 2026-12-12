@@ -2,6 +2,7 @@
   "use strict";
 
   const data = window.RCS_MATERIALS;
+  const safe = window.RCS_SECURITY;
   const sourceBase = "https://rc-silesia.github.io/WEBSITE/";
   const sourceNote = "Materiały pierwotnego stagingu RC Silesia, pobrane 11.12.2026.";
   const publicationNote = "Materiały przeniesione ze stagingu. Publikacja produkcyjna wymaga akceptacji klubu i potwierdzenia praw do wizerunku, w tym zgód opiekunów osób niepełnoletnich.";
@@ -78,8 +79,8 @@
 
   function figure(image, e, poster = false) {
     return `<figure class="club-figure ${poster ? "is-poster" : ""}">
-      <a href="${e(image.src)}" target="_blank" rel="noopener" aria-label="${e(`Otwórz materiał: ${image.alt}`)}">
-        <img src="${e(image.src)}" alt="${e(image.alt)}" width="${image.width}" height="${image.height}" loading="lazy" decoding="async" />
+      <a href="${e(safe.localAsset(image.src))}" target="_blank" rel="noopener noreferrer" aria-label="${e(`Otwórz materiał: ${image.alt}`)}">
+        <img src="${e(safe.localAsset(image.src))}" alt="${e(image.alt)}" width="${safe.dimension(image.width)}" height="${safe.dimension(image.height)}" loading="lazy" decoding="async" />
       </a><figcaption>${e(image.caption || image.alt)}</figcaption></figure>`;
   }
 
@@ -95,11 +96,11 @@
     if (type === "proposal") return `<div class="segmented-control" role="group" aria-label="Rodzaj wpisu">${Object.entries(types).map(([id, label]) => `<button type="button" data-action="events-type" data-event-type="${id}" aria-pressed="${type === id}">${label}</button>`).join("")}</div><section><h2>Uzupełnianie kalendarium</h2><p>Archiwum nie jest pełne. Brakujące wpisy wymagają weryfikacji daty, tematu, źródła i zgód na materiały.</p><a class="node-action-link" href="#contact" data-action="navigate" data-node-id="contact" data-contact-topic="meeting-topic">Zgłoś brakujące spotkanie</a></section>`;
     return `<div class="segmented-control" role="group" aria-label="Rodzaj wpisu">${Object.entries(types).map(([id, label]) => `<button type="button" data-action="events-type" data-event-type="${id}" aria-pressed="${type === id}">${label}</button>`).join("")}</div><div class="section-toolbar"><div class="segmented-control" role="group" aria-label="Status wydarzeń">${Object.entries(filters).map(([id, label]) => `<button type="button" data-action="events-filter" data-filter="${id}" aria-pressed="${filter === id}">${label}</button>`).join("")}</div><span class="result-count" role="status">Liczba wydarzeń: ${selected.length}</span></div>
       ${selected.length ? `<div class="event-grid">${selected.map((item) => `<article class="event-item">
-        <div class="event-meta"><time datetime="${item.date}">${e(new Intl.DateTimeFormat("pl-PL", { dateStyle: "long", timeZone: "Europe/Warsaw" }).format(new Date(`${item.date}T12:00:00Z`)))}${item.time ? ` · ${e(item.time)}` : ""}</time><span class="event-status" data-status="${eventStatus(item.date)}">${statusLabels[eventStatus(item.date)]}</span></div>
+        <div class="event-meta"><time datetime="${e(item.date)}">${e(new Intl.DateTimeFormat("pl-PL", { dateStyle: "long", timeZone: "Europe/Warsaw" }).format(new Date(`${item.date}T12:00:00Z`)))}${item.time ? ` · ${e(item.time)}` : ""}</time><span class="event-status" data-status="${eventStatus(item.date)}">${statusLabels[eventStatus(item.date)]}</span></div>
         <h2>${e(item.title)}</h2><p class="event-location">${e(item.location)}</p>
         ${item.image ? figure(item.image, e, true) : ""}
         ${item.speaker ? `<p><strong>${e(item.speakerLabel || "Gość")}: ${e(item.speaker)}</strong></p>` : ""}
-        <details class="event-details"><summary>Opis wydarzenia</summary><p>${e(item.summary)}</p>${item.sourceUrl ? `<a href="${e(item.sourceUrl)}">${e(item.sourceName)}</a>` : `<p class="material-note">Źródło: ${e(item.sourceName)}</p>`}</details>
+        <details class="event-details"><summary>Opis wydarzenia</summary><p>${e(item.summary)}</p>${item.sourceUrl ? `<a href="${e(safe.href(item.sourceUrl))}">${e(item.sourceName)}</a>` : `<p class="material-note">Źródło: ${e(item.sourceName)}</p>`}</details>
       </article>`).join("")}</div>` : `<p class="empty-state" role="status">W przeniesionym kalendarium nie ma wydarzeń o tym statusie.</p>`}`;
   }
 
@@ -109,7 +110,7 @@
   }
 
   function render(id, state, e) {
-    if (id === "home") return `<section class="home-material"><h2>RC Silesia w działaniu</h2>${figure(data.gallery[0], e)}<div class="home-next"><h2>Z kalendarium</h2>${data.events.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map((item) => `<a href="#events" data-action="navigate" data-node-id="events"><time datetime="${item.date}">${item.date.split("-").reverse().join(".")}</time><strong>${e(item.title)}</strong><span>${statusLabels[eventStatus(item.date)]}</span></a>`).join("")}</div></section>`;
+    if (id === "home") return `<section class="home-material"><h2>RC Silesia w działaniu</h2>${figure(data.gallery[0], e)}<div class="home-next"><h2>Z kalendarium</h2>${data.events.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map((item) => `<a href="#events" data-action="navigate" data-node-id="events"><time datetime="${e(item.date)}">${item.date.split("-").reverse().join(".")}</time><strong>${e(item.title)}</strong><span>${statusLabels[eventStatus(item.date)]}</span></a>`).join("")}</div></section>`;
     if (id === "rye") {
       const farewell = data.events.find((item) => item.date === "2026-06-16");
       return `<p class="material-note">${publicationNote}</p>${gallery(data.gallery.filter((image) => image.category === "rye"), e)}<section class="raymundo-material"><h2>Pożegnanie Raymundo</h2><p>16 czerwca 2026 · Pole Golfowe w Mikołowie</p>${figure(farewell.image, e, true)}${figure(data.gallery[0], e)}</section>`;
@@ -122,14 +123,14 @@
       <section><h2>Składka członkowska</h2><p>Składka jest rozliczana oddzielnie od darowizn. Kwotę, okres i tytuł wpłaty potwierdza klub.</p><a class="node-action-link" href="mailto:silesia@rotary.org.pl?subject=Sk%C5%82adka%20cz%C5%82onkowska">Zapytaj o składkę</a></section>
       <section><h2>Wydarzenia i partnerstwo</h2><p>Udział w wydarzeniu, sponsoring, wsparcie rzeczowe lub współpraca instytucjonalna.</p><a class="node-action-link" href="mailto:silesia@rotary.org.pl?subject=Partnerstwo%20lub%20wydarzenie">Porozmawiaj o współpracy</a></section>
       </div><p class="material-note">Brak aktywnych płatności online. Moduł źródłowy jest makietą bez realizacji transakcji. Dane do przelewu należy potwierdzić z klubem.</p>`;
-    if (id === "rotary-for-planet") return `<p class="material-note">${publicationNote}</p>${gallery(data.gallery.filter((image) => image.src.includes("group-linden") || image.category === "partners"), e)}<section class="club-film"><h2>Nasadzenie · 3 czerwca 2026</h2><video controls playsinline preload="metadata" aria-label="Film z działań RC Silesia przy nasadzeniu w ramach ROTARY for PLANET"><source src="${e(data.video)}" type="video/mp4" /></video></section>`;
+    if (id === "rotary-for-planet") return `<p class="material-note">${publicationNote}</p>${gallery(data.gallery.filter((image) => image.src.includes("group-linden") || image.category === "partners"), e)}<section class="club-film"><h2>Nasadzenie · 3 czerwca 2026</h2><video controls playsinline preload="metadata" aria-label="Film z działań RC Silesia przy nasadzeniu w ramach ROTARY for PLANET"><source src="${e(safe.localAsset(data.video))}" type="video/mp4" /></video></section>`;
     if (id === "international") return `<p class="material-note">${publicationNote}</p>${gallery(data.gallery.filter((image) => image.category === "international"), e)}`;
-    if (id === "documents-policies") return `<div class="document-list">${data.documents.map((doc) => `<section><span class="editorial-badge">${e(doc.format)}</span><h2>${e(doc.title)}</h2><p>${e(doc.note)}</p><a class="node-action-link" href="${e(doc.href)}" download>Pobierz ${e(doc.format)}</a></section>`).join("")}</div>`;
+    if (id === "documents-policies") return `<div class="document-list">${data.documents.map((doc) => `<section><span class="editorial-badge">${e(doc.format)}</span><h2>${e(doc.title)}</h2><p>${e(doc.note)}</p><a class="node-action-link" href="${e(safe.href(doc.href))}" download>Pobierz ${e(doc.format)}</a></section>`).join("")}</div>`;
     return "";
   }
 
   function newsletterDocument(e) {
-    return `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Newsletter RC Silesia | 20–27 maja 2026</title><style>
+    return `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-urASJ7aXaJ7NAySQo7XyZTQJdX+2tHG7jPUR/qNDEqM='; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Newsletter RC Silesia | 20–27 maja 2026</title><style>
       *{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#26364d;font:16px/1.7 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:28px}header{border-bottom:4px solid #f7a81b;padding-bottom:20px;margin-bottom:28px}img{width:200px;height:auto}h1,h2,h3,h4{color:#17458f;line-height:1.35}h1{font-size:28px}h2{font-size:24px}h3{font-size:20px}h4{font-size:17px}section{margin:24px 0}.newsletter-entry{padding:10px 0;border-bottom:1px solid #d9e1ec}.editorial-badge{padding:5px 9px;background:#fff0c9;color:#644500}.material-note{font-size:14px;color:#526174}a{color:#17458f}
       </style></head><body><main><header><img src="${e(data.logoDataUrl)}" width="480" height="248" alt="Rotary Klub Silesia, Dystrykt 2231"></header><h1>${e(data.newsletter.title)}</h1>${renderNewsletter(e)}<p><a href="${sourceBase}staging/index.html#social-hub">Newsletter i media na pełnej stronie RC Silesia</a></p></main></body></html>`;
   }

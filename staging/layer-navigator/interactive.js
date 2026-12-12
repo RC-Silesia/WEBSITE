@@ -1,6 +1,7 @@
 (function () {
   "use strict";
   const source = window.RCS_FEATURE_DATA;
+  const safe = window.RCS_SECURITY;
   const materials = window.RCS_MATERIALS;
   const topicIds = new Set(source.contactTopics.map((topic) => topic.value));
   const draft = { contact: {}, support: {} };
@@ -72,8 +73,8 @@
           <label for="contact-name">Imię i nazwisko<input id="contact-name" name="name" autocomplete="name" value="${e(draft.contact.name || "")}" required></label>
           <label for="contact-email">Adres e-mail<input id="contact-email" name="email" type="email" autocomplete="email" value="${e(draft.contact.email || "")}" required></label>
         </div>
-        <label for="contact-topic">Temat<select id="contact-topic" name="topic">${source.contactTopics.map((topic) => `<option value="${topic.value}" ${topic.value === contactTopic ? "selected" : ""}>${e(topic.label)}</option>`).join("")}</select></label>
-        ${Object.entries(source.contactGroups).map(([topic, fields], group) => `<fieldset class="topic-fields" data-contact-panel="${topic}" ${topic === contactTopic ? "" : "hidden disabled"}><legend>${e(source.contactTopics.find((item) => item.value === topic).label)}</legend><div class="form-grid">${fields.map((field, index) => contactField(field, `contact-group-${group}-${index}`, e, draft.contact)).join("")}</div></fieldset>`).join("")}
+        <label for="contact-topic">Temat<select id="contact-topic" name="topic">${source.contactTopics.map((topic) => `<option value="${e(topic.value)}" ${topic.value === contactTopic ? "selected" : ""}>${e(topic.label)}</option>`).join("")}</select></label>
+        ${Object.entries(source.contactGroups).map(([topic, fields], group) => `<fieldset class="topic-fields" data-contact-panel="${e(topic)}" ${topic === contactTopic ? "" : "hidden disabled"}><legend>${e(source.contactTopics.find((item) => item.value === topic).label)}</legend><div class="form-grid">${fields.map((field, index) => contactField(field, `contact-group-${group}-${index}`, e, draft.contact)).join("")}</div></fieldset>`).join("")}
         <label for="contact-message">Wiadomość<textarea id="contact-message" name="message" rows="5" required>${e(draft.contact.message || "")}</textarea></label>
         <details class="feature-disclosure"><summary>Prywatność formularza</summary><p>Administratorem korespondencji kierowanej do klubu jest Rotary Klub Silesia, ul. Golfowa 2, Mikołów; kontakt: silesia@rotary.org.pl. Ta makieta nie wysyła formularza i nie zapisuje danych w localStorage, cookies ani na serwerze. Wpisy pozostają w pamięci bieżącej karty do jej przeładowania. Zasady obsługi korespondencji e-mail opisuje polityka prywatności klubu.</p><a href="https://rc-silesia.github.io/WEBSITE/privacy.html">Polityka prywatności korespondencji</a></details>
         <label class="check-field"><input name="privacy" type="checkbox" ${draft.contact.privacy ? "checked" : ""} required>Zapoznałem się z informacją o makiecie i prywatności.</label>
@@ -134,14 +135,14 @@
   }
   function slideImage(image, e, caption) {
     const path = `assets/img/${(image.src || image.webp).split("/").pop()}`;
-    return `<figure><img src="${e(path)}" width="${image.width}" height="${image.height}" alt="${e(image.alt)}"><figcaption>${e(caption || image.alt)}</figcaption></figure>`;
+    return `<figure><img src="${e(safe.localAsset(path))}" width="${safe.dimension(image.width)}" height="${safe.dimension(image.height)}" alt="${e(image.alt)}"><figcaption>${e(caption || image.alt)}</figcaption></figure>`;
   }
 
   function carouselSlide(e) {
     const slides = safeSlides();
     const slide = slides[carouselIndex];
     const media = slide.type === "photo" ? slideImage(slide.image, e, slide.caption)
-      : slide.video ? `<video controls playsinline preload="metadata" aria-label="${e(slide.video.label)}"><source src="${e(materials.video)}" type="video/mp4"></video><p class="material-note">${e(slide.video.caption)}</p>`
+      : slide.video ? `<video controls playsinline preload="metadata" aria-label="${e(slide.video.label)}"><source src="${e(safe.localAsset(materials.video))}" type="video/mp4"></video><p class="material-note">${e(slide.video.caption)}</p>`
       : `<div class="carousel-gallery">${(slide.gallery || []).map((image) => slideImage(image, e)).join("")}</div>`;
     const [target, label] = carouselTarget(slide);
     return `<div class="carousel-slide" role="group" aria-roledescription="slajd" aria-label="${carouselIndex + 1} z ${slides.length}"><h2>${e(slide.title)}</h2>${slide.text ? `<p>${e(slide.text)}</p>` : ""}${media}<a class="node-action-link" href="#${target}" data-action="navigate" data-node-id="${target}">${e(label)}</a></div>`;

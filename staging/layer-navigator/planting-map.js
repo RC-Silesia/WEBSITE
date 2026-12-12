@@ -8,7 +8,7 @@
   function safeEvidenceHref(value) {
     if (typeof value !== "string") return "";
     if (/^assets\/docs\/[A-Za-z0-9._-]+\.(?:pdf|docx)$/i.test(value)) return value;
-    try { const url = new URL(value); return url.protocol === "https:" ? url.href : ""; } catch { return ""; }
+    return window.RCS_SECURITY.https(value);
   }
 
   function publicRecords(data) {
@@ -34,12 +34,12 @@
       <p class="material-note">Lokalizacje oznaczone w rejestrze źródłowym jako zatwierdzone do publikacji, z referencją do dokumentacji. Tabela demonstracyjna nie jest źródłem punktów na mapie.</p>
       <div class="segmented-control" role="group" aria-label="Status lokalizacji"><button type="button" data-map-filter="all" aria-pressed="true">Wszystkie lokalizacje</button>${Object.entries(statuses).map(([id, label]) => `<button type="button" data-map-filter="${id}" aria-pressed="false">${e(label)}</button>`).join("")}</div>
       <p data-map-record-status role="status">${records.length ? `Lokalizacje w rejestrze: ${records.length}.` : "Brak zatwierdzonych współrzędnych lokalizacji w rejestrze."}</p>
-      <p data-map-privacy class="material-note">Podkład OpenStreetMap ładuje się dopiero po wybraniu poniższego przycisku. Dostawca mapy otrzyma wtedy standardowe dane żądania sieciowego. Strona nie pobiera lokalizacji Twojego urządzenia.</p>
-      <div class="node-actions"><button class="node-action-link" type="button" data-load-map>Załaduj mapę OpenStreetMap</button><button class="node-action-link" type="button" data-hide-map hidden>Ukryj mapę</button></div>
+      <p data-map-privacy class="material-note">Lokalna mapa poglądowa Polski (Natural Earth, 1:110 mln), bez ulic i granic działek. Nie łączy się z dostawcą map ani nie pobiera lokalizacji urządzenia. Szczegóły lokalizacji wynikają z dokumentacji rejestru.</p>
+      <div class="node-actions"><button class="node-action-link" type="button" data-load-map>Pokaż mapę lokalną</button><button class="node-action-link" type="button" data-hide-map hidden>Ukryj mapę</button></div>
       <div class="planting-map-canvas" data-map-canvas role="region" aria-label="Mapa lokalizacji nasadzeń" hidden></div>
       <p data-map-load-status role="status" aria-live="polite"></p>
       <ul class="map-record-list" data-map-record-list>${records.map((record) => `<li>${e(record.label)} · ${e(statuses[record.status])} · <a href="${e(record.evidenceHref)}">Dokumentacja ${e(record.id)}</a></li>`).join("")}</ul>
-      <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Zgłoś błąd podkładu mapy</a>
+      <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Źródło podkładu i warunki Natural Earth</a>
     </section>`;
   }
 
@@ -147,11 +147,12 @@
         activeMap = L.map(canvas, { zoomControl: false, scrollWheelZoom: false, zoomAnimation: !reduced, fadeAnimation: !reduced, markerZoomAnimation: !reduced }).setView([52, 19], 6);
         L.control.zoom({ zoomInTitle: 'Powiększ mapę', zoomOutTitle: 'Pomniejsz mapę' }).addTo(activeMap);
         activeMap.attributionControl.setPosition('bottomleft');
-        const layer = L.tileLayer(window.RCS_PLANTING_DATA.tileProvider.url, {
-          maxZoom: 19,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        const outline = L.geoJSON(window.RCS_POLAND_OUTLINE, {
+          style: { color: '#17458f', weight: 2, fillColor: '#d9e8d4', fillOpacity: 0.8 },
+          interactive: false,
+          attribution: 'Natural Earth · mapa poglądowa 1:110 mln'
         }).addTo(activeMap);
-        layer.on('tileerror', () => { if (current()) status.textContent = 'Nie udało się pobrać części podkładu mapy. Sprawdź połączenie z internetem.'; });
+        activeMap.fitBounds(outline.getBounds(), { padding: [20, 20], animate: false });
         markers = L.layerGroup().addTo(activeMap);
         refresh();
         status.textContent = records.length ? 'Mapa załadowana.' : 'Podkład mapy załadowany. Rejestr nie zawiera zatwierdzonych punktów nasadzeń.';
@@ -175,7 +176,7 @@
       canvas.hidden = true;
       hide.hidden = true;
       button.hidden = false;
-      button.textContent = 'Załaduj mapę OpenStreetMap';
+      button.textContent = 'Pokaż mapę lokalną';
       status.textContent = 'Mapa ukryta.';
       button.focus();
     });

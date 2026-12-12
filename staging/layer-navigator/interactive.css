@@ -85,3 +85,11 @@ body { min-width: 0; }
   .feature-disclosure dd { margin-bottom: 12px; }
   .carousel-slide img { max-height: 470px; aspect-ratio: 3 / 4; }
 }
+[hidden] { display: none !important; }
+.updates-filters { display: flex; align-items: end; gap: 16px; flex-wrap: wrap; margin: 24px 0; }
+.updates-filters label { flex: 1 1 240px; min-width: 0; }
+.updates-filters input, .updates-filters select { display: block; width: 100%; max-width: 100%; margin-top: 6px; min-height: 44px; }
+.rotary-update { padding: 24px 0; border-top: 1px solid #d5dce5; overflow-wrap: anywhere; }
+.rotary-update h2 { font-size: 22px; line-height: 1.4; margin: 8px 0; }
+.rotary-update .node-actions { gap: 12px 20px; }
+.update-topics { color: #526174; font-size: 14px; }

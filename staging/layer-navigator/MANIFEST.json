@@ -2,7 +2,7 @@
   "package": "rc-silesia-expanded",
   "release": {
     "channel": "staging-preview",
-    "id": "parity-20261212",
+    "id": "secure-ui-20261212",
     "baseline": "03a7fdd1232c",
     "frontendStatus": "migrated-preview"
   },
@@ -10,8 +10,8 @@
   "files": [
     {
       "path": "app.js",
-      "bytes": 133298,
-      "sha256": "95044f0323ae90527109c7642e785a8a313a2665b56ff27bf5b2ebef83dc6cfa"
+      "bytes": 133832,
+      "sha256": "2c9ed9ef2a9e5e32b94224dc56c1022a2b3caee1d30f91854bffd637a6499d99"
     },
     {
       "path": "assets/docs/Porozumienie_ramowe_RC_Silesia_SOB_D1-D14_ze_statutami_i_analiza.pdf",
@@ -135,18 +135,38 @@
     },
     {
       "path": "build-manifest.cjs",
-      "bytes": 1839,
-      "sha256": "1fe43ed27f07d1573713cfffa5157eace634eed2e3d411647a3ca8f324d5f304"
+      "bytes": 1842,
+      "sha256": "e0456bd9c2c77e1a516c5d7bb7d791dc8925b14f44c56b78128cfdb505990141"
     },
     {
       "path": "checks.cjs",
-      "bytes": 13753,
-      "sha256": "773679c850b014bdc2a737fbb19d12c26f8292e3ba9b5588ff4453c48946d47b"
+      "bytes": 13929,
+      "sha256": "e16b9d30d04198d5c176b492c1a953f05940cd4b5ce412e9117bbf3b461a8412"
+    },
+    {
+      "path": "checks/full-ui-flows.mjs",
+      "bytes": 8177,
+      "sha256": "123cdbd7d3eb41ea68759b9a3a85f75485bd68da03ea6f7f7da73a985eab5629"
+    },
+    {
+      "path": "checks/lib/harness.mjs",
+      "bytes": 14400,
+      "sha256": "a005b69211d19d732fed8ea8bd605c6cc03f3ba5164d17a3206ab3710d4f8865"
+    },
+    {
+      "path": "checks/lib/security-checks.mjs",
+      "bytes": 19732,
+      "sha256": "bf16bc6631bca3994b4cd130337bbe046b05ce866f39ec39eba2c4bb3000a5ee"
+    },
+    {
+      "path": "checks/security.mjs",
+      "bytes": 7587,
+      "sha256": "4c19fa67bea4503662d5f60471be6ea6d908f14411e896669f11f968a30f7443"
     },
     {
       "path": "club-content.js",
-      "bytes": 17502,
-      "sha256": "b117193787b631415fc3f97675313e54df9c4b8aaedf656b845122242538b138"
+      "bytes": 17912,
+      "sha256": "81b7cd5cd93b54fa0e1d37bb53bf42e8658c8af764f7136daa7d43579495dbbe"
     },
     {
       "path": "club.css",
@@ -165,18 +185,18 @@
     },
     {
       "path": "index.html",
-      "bytes": 12414,
-      "sha256": "1457d7d2f686481c468256128b119938b8ffa061625bd578d8d35ce9f6ee7342"
+      "bytes": 12794,
+      "sha256": "e592d16ff50ab1580729ae533d857044f3add213291127936d55e18095668f75"
     },
     {
       "path": "interactive.css",
-      "bytes": 7614,
-      "sha256": "f1469a584c728b071f6519ed7b29a4f4667a19db6354bfbcb12c2935e5684184"
+      "bytes": 8207,
+      "sha256": "47e75a6be5203701c58ee8cb52aed8675e24f8c45f5b394de9a0a9e38416d125"
     },
     {
       "path": "interactive.js",
-      "bytes": 25726,
-      "sha256": "89c323ad0d625b93a9bbb7287b7465bf3e4d3944bf77bda459abea0a44536e73"
+      "bytes": 25834,
+      "sha256": "cd82c33e261dea8133bdf70ae5c048cfd7c5924f5865b3c69bc464cd7256673b"
     },
     {
       "path": "materials.js",
@@ -190,33 +210,38 @@
     },
     {
       "path": "newsletter.html",
-      "bytes": 40377,
-      "sha256": "560d0e4a1d2a296160585c47bf18fed455b149fa1f2531155f017ffef6c8c0e1"
+      "bytes": 40630,
+      "sha256": "e43b43ddb0850bc32d52424a9d75754f4916b50d1699a205c121dc347b01451a"
     },
     {
       "path": "organization.js",
-      "bytes": 21161,
-      "sha256": "314dc52f5f66a3be002f9cb3f2617892f28195fe7e39e44157d9427c4fff6402"
+      "bytes": 21205,
+      "sha256": "2e50a1d8aa8009bb54c001a8081740f8a9814e8b6cb1fdb0ce0fead8e091f9f1"
     },
     {
       "path": "planting-data.js",
-      "bytes": 455,
-      "sha256": "d88cbd4a1fd711452dffad9ccba64dd04cf7c57b1e882bee856867d9d0044b03"
+      "bytes": 240,
+      "sha256": "a21a128ec91551fe21008f62cae3c434a68856031e676adb5126236ba82af55e"
     },
     {
       "path": "planting-map.js",
-      "bytes": 9586,
-      "sha256": "63ff06b9f41f24f0318fef02c2cce00d36b9b52d01a4718cd8a165e9ba352b73"
+      "bytes": 9525,
+      "sha256": "d8f887c62796b3651f8297f8e3a39a66c8551502c8d491a96cdd966caaea356d"
+    },
+    {
+      "path": "poland-outline.js",
+      "bytes": 1175,
+      "sha256": "1416c27fff2f77e34dbe901f861398cf450e67eaba378576539081bc88935dd8"
     },
     {
       "path": "README.md",
-      "bytes": 2921,
-      "sha256": "ca9ee43cedcb7169a4b13b1722e27dcc585941a70ad78076e230e3da85f0ba10"
+      "bytes": 3727,
+      "sha256": "dc02d21c47f7074d6acade3fa8b1105e29c3b5f8dd7a92b2d0d6b145d5d7bb36"
     },
     {
       "path": "release.js",
-      "bytes": 203,
-      "sha256": "9930391c401269cc9172e58a7a1533f0d58c9491dbccf2909ca5a98cd4def816"
+      "bytes": 206,
+      "sha256": "7505c65db2079b58e16572c33a167cd1abc4e25067c11288da7813a5294962e1"
     },
     {
       "path": "robots.txt",
@@ -224,9 +249,34 @@
       "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
     },
     {
+      "path": "rotary-updates-data.js",
+      "bytes": 16662,
+      "sha256": "2849417acbe1ade9248c9da3afc468cd837745881657e6b9f38096835fe70d60"
+    },
+    {
+      "path": "rotary-updates.js",
+      "bytes": 5524,
+      "sha256": "c862494902de730dc43790781a5d5bba4354bb56d47caaa7a9f5c033275e9cce"
+    },
+    {
+      "path": "security.js",
+      "bytes": 1127,
+      "sha256": "2a0b9cff45138d06d7b7174b36a090b60e49b75811cc25e465e8b4c3efe04b0d"
+    },
+    {
       "path": "styles.css",
       "bytes": 21058,
       "sha256": "c4c3aa6544cdee6edd6181631ebbb119d4d0deb73e0ee57170613b235847538f"
+    },
+    {
+      "path": "tests/load-app.mjs",
+      "bytes": 1152,
+      "sha256": "cc474b63b6e8d63bceadeec25cfea1aefdbef864623326b85ed870c93d6abb11"
+    },
+    {
+      "path": "tests/security-gate.test.mjs",
+      "bytes": 6652,
+      "sha256": "f3bee6dc85e281e8a89f6d530b1a7c48e937ffb5297e2f7c09ad35742eee0c13"
     },
     {
       "path": "vendor/leaflet/images/layers-2x.png",
@@ -277,6 +327,11 @@
       "path": "vendor/leaflet/NOTICE.txt",
       "bytes": 501,
       "sha256": "63cfbc6fab884160902bc16f988d4d20d7de88563db09d59bbec2ecf37bc7c65"
+    },
+    {
+      "path": "vendor/natural-earth/README.md",
+      "bytes": 632,
+      "sha256": "29fcc503d2c64e0c72de0d9fd84a2665cc8595c77a7d1353bf4935187568a388"
     }
   ]
 }

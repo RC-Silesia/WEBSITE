@@ -1428,6 +1428,7 @@ const relatedNodeRules = [
 window.RCS_CLUB.extend(layerNodes);
 window.RCS_INTERACTIVE?.extend(layerNodes);
 window.RCS_ORGANIZATION?.extend(layerNodes);
+window.RCS_UPDATES?.extend(layerNodes);
 
 // Konfiguracja wydania. W repozytorium jej nie ma (wersja deweloperska); paczka pilotażowa
 // dokłada release.js, który ustawia window.RCS_RELEASE przed tym skryptem
@@ -1736,11 +1737,12 @@ function renderContentView() {
   const actionHtml = renderNodeActions(node);
   const sourceEvidenceHtml = renderSourceEvidencePanel(node);
   const workflowActionsHtml = renderWorkflowActions(node);
-  const clubMaterialHtml = window.RCS_INTERACTIVE
+  const featureHtml = window.RCS_INTERACTIVE
     ? window.RCS_INTERACTIVE.render(node.id, state, escapeHtml, window.RCS_ORGANIZATION
       ? window.RCS_ORGANIZATION.render(node.id, escapeHtml, window.RCS_CLUB.render(node.id, state, escapeHtml))
       : window.RCS_CLUB.render(node.id, state, escapeHtml))
     : window.RCS_CLUB.render(node.id, state, escapeHtml);
+  const clubMaterialHtml = window.RCS_UPDATES.render(node.id, escapeHtml, featureHtml);
   const childHtml =
     children.length > 0
       ? `
@@ -1762,7 +1764,7 @@ function renderContentView() {
       : `<div class="empty-state">Ta warstwa nie ma głębszych podsekcji.</div>`;
 
   elements.contentView.innerHTML = `
-    <article class="content-card" style="--node-accent: ${escapeHtml(node.accent || "#17458f")}">
+    <article class="content-card">
       <div class="content-visual">
         <h1>${escapeHtml(node.label)}</h1>
         <p>${escapeHtml(node.summary)}</p>
@@ -1780,7 +1782,9 @@ function renderContentView() {
     </article>
   `;
 
+  elements.contentView.querySelector(".content-card")?.style.setProperty("--node-accent", window.RCS_SECURITY.color(node.accent));
   window.RCS_EXPERIENCE?.restoreView(elements.contentView, node.id);
+  window.RCS_UPDATES?.mount(elements.contentView, escapeHtml);
   window.RCS_INTERACTIVE?.mount(elements.contentView, node.id, escapeHtml);
   window.RCS_ORGANIZATION?.mount(elements.contentView);
   window.RCS_MAP?.mount(elements.contentView);
@@ -1822,7 +1826,7 @@ function renderNodeActions(node) {
       ${node.actions
         .map(
           (action) => `
-            <a class="node-action-link" href="${escapeHtml(action.nodeId ? `#${action.nodeId}` : action.href)}" ${action.nodeId ? `data-action="navigate" data-node-id="${escapeHtml(action.nodeId)}"` : ""} ${action.download ? "download" : ""}>
+            <a class="node-action-link" href="${escapeHtml(window.RCS_SECURITY.href(action.nodeId ? `#${action.nodeId}` : action.href) || "#")}" ${action.nodeId ? `data-action="navigate" data-node-id="${escapeHtml(action.nodeId)}"` : ""} ${action.download ? "download" : ""}>
               ${escapeHtml(action.label)}
             </a>
           `
@@ -1889,8 +1893,8 @@ function renderSourceCard(source) {
   const licenseLabel = LICENSE_MODE_LABELS[licenseMode] || licenseMode;
   const roleLabel = SOURCE_ROLE_LABELS[source.sourceRole] || source.sourceRole || "źródło";
   const embeddingAllowed = canEmbedSource(source);
-  const linkHtml = source.url
-    ? `<a class="source-open-link" href="${escapeHtml(source.url)}" target="_blank" rel="noopener">Otwórz źródło</a>`
+  const linkHtml = safeHttpsUrl(source.url)
+    ? `<a class="source-open-link" href="${escapeHtml(safeHttpsUrl(source.url))}" target="_blank" rel="noopener noreferrer">Otwórz źródło</a>`
     : `<span class="source-link-muted">Źródło wewnętrzne</span>`;
 
   return `
@@ -3501,6 +3505,14 @@ function loadJson(key, fallback) {
 
 function saveJson(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
+}
+
+function safeHttpsUrl(value) {
+  try {
+    const url = new URL(value);
+    if (url.username || url.password) return null;
+    return url.protocol === "https:" ? url.href : null;
+  } catch { return null; }
 }
 
 function escapeHtml(value) {

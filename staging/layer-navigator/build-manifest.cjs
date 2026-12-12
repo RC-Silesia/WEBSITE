@@ -24,7 +24,7 @@ function files(dir, prefix = '') {
 }
 const manifest = {
   package: 'rc-silesia-expanded',
-  release: { channel: 'staging-preview', id: 'parity-20261212', baseline: '03a7fdd1232c', frontendStatus: 'migrated-preview' },
+  release: { channel: 'staging-preview', id: 'secure-ui-20261212', baseline: '03a7fdd1232c', frontendStatus: 'migrated-preview' },
   scope: 'STAGING_PREVIEW / NOT_PRODUCTION_READY. Frontend migration only; not formal adoption or accessibility certification.',
   files: files(root).sort((a, b) => a.path.localeCompare(b.path))
 };

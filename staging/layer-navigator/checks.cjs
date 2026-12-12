@@ -14,11 +14,11 @@ const context = vm.createContext({
   URL,
   Intl
 });
-for (const name of ['release.js', 'materials.js', 'club-content.js', 'feature-data.js', 'planting-data.js', 'planting-map.js', 'navigation.js', 'experience.js', 'interactive.js', 'organization.js', 'app.js']) {
+for (const name of ['security.js', 'rotary-updates-data.js', 'materials.js', 'club-content.js', 'feature-data.js', 'planting-data.js', 'planting-map.js', 'navigation.js', 'experience.js', 'interactive.js', 'organization.js', 'rotary-updates.js', 'release.js', 'app.js']) {
   new vm.Script(fs.readFileSync(path.join(root, name), 'utf8'), { filename: name }).runInContext(context);
 }
 const evaluate = (code) => vm.runInContext(code, context);
-const renderFeature = (id) => evaluate(`window.RCS_INTERACTIVE.render(${JSON.stringify(id)}, state, escapeHtml, window.RCS_ORGANIZATION.render(${JSON.stringify(id)}, escapeHtml, window.RCS_CLUB.render(${JSON.stringify(id)}, state, escapeHtml)))`);
+const renderFeature = (id) => evaluate(`window.RCS_UPDATES.render(${JSON.stringify(id)}, escapeHtml, window.RCS_INTERACTIVE.render(${JSON.stringify(id)}, state, escapeHtml, window.RCS_ORGANIZATION.render(${JSON.stringify(id)}, escapeHtml, window.RCS_CLUB.render(${JSON.stringify(id)}, state, escapeHtml))))`);
 const nodes = evaluate('Array.from(nodeIndex.values())');
 for (const id of ['rye', 'rotaract', 'rotary', 'gallery', 'events', 'support', 'newsletter', 'international']) {
   assert(nodes.some((n) => n.id === id), `Missing section: ${id}`);
@@ -140,7 +140,8 @@ for (const n of nodes) {
 }
 const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert(index.includes('content="noindex,nofollow,noarchive"'));
-assert(index.includes('application/ld+json'));
+assert(index.includes('Content-Security-Policy'));
+assert(!index.includes('application/ld+json'));
 assert(index.includes('property="og:image"'));
 assert(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8').includes('Disallow: /'));
 const navigationStorage = new Map();
