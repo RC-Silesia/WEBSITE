@@ -23,6 +23,7 @@ jobs:
       - run: npm run ci:gates
       - run: node staging/layer-navigator/checks/security.mjs --out="${{ runner.temp }}/navigator-security"
       - run: node staging/layer-navigator/checks/full-ui-flows.mjs --out="${{ runner.temp }}/navigator-security/flows"
+      - run: node staging/layer-navigator/checks/carousel-playback.mjs --out="${{ runner.temp }}/navigator-security/carousel"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

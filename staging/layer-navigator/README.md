@@ -18,7 +18,7 @@ The public root and the original staging page remain separate and unchanged.
 - Nine contact topics and three support categories, all mock-only.
 - Statutory bodies, policies, media tabs and local ngOs template previews.
 - On-demand Leaflet 1.9.4 with a bundled Natural Earth Poland outline; no external tiles or fabricated coordinates.
-- Komunikaty Rotary: 68 curated public topics, eleven categories, search and pagination.
+- Komunikaty Rotary: official RSS headlines plus 68 curated forwarded topics in separate tabs.
 - Browser history, per-view scroll, disclosure state, privacy information and footer.
 
 ## Verification
@@ -30,7 +30,9 @@ npm run check:navigator
 npm run ci:gates
 npm run check:navigator-security
 npm run test:navigator-flows
+npm run test:navigator-carousel
 node scripts/serve-navigator.mjs
+npm run sync:rotary-ri
 ```
 
 After changing any files in this directory:
@@ -44,6 +46,11 @@ The package is self-contained and can be served by a static HTTP server.
 The static tests cover routes, local assets, dates, rendering, photo repetition,
 carousel targets, navigation logic and privacy defaults. They are not WCAG
 certification, a physical-phone test or evidence of production readiness.
+
+Carousel regression checks cover two complete loops, pointer/touch interaction,
+video completion, explicit pause, keyboard focus and cleanup after navigation.
+Slide timing uses a controlled browser clock; video completion uses native media
+events and seeking. Background visibility is simulated, not a physical-device test.
 
 ## Boundaries
 
@@ -75,3 +82,7 @@ Strict CSP, no-referrer, safe URL/asset handling and escaped rendering apply wit
 network exceptions. The newsletter export has a hash-bound inline stylesheet.
 These are automated engineering checks, not a security certificate or formal
 acceptance of the separate pilot work order. The GitHub workflow runs on relevant changes.
+
+The RSS publisher runs twice daily outside the browser, preserving the last good
+snapshot on failure. See ../../docs/ROTARY_RI_AUTO_UPDATES.md for source, timestamps,
+bounded parsing, tests and the explicit GitHub Pages rebuild.

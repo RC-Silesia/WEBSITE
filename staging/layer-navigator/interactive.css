@@ -93,3 +93,6 @@ body { min-width: 0; }
 .rotary-update h2 { font-size: 22px; line-height: 1.4; margin: 8px 0; }
 .rotary-update .node-actions { gap: 12px 20px; }
 .update-topics { color: #526174; font-size: 14px; }
+.ri-news-item { padding: 20px 0; border-top: 1px solid #d5dce5; overflow-wrap: anywhere; }
+.ri-news-item h3 { font-size: 20px; line-height: 1.4; margin: 8px 0; }
+.ri-news-status[data-ri-status="error"], .ri-news-status[data-ri-status="stale"] { padding: 12px; border-left: 4px solid #b87500; background: #fff4d8; color: #644500; }

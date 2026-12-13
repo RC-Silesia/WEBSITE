@@ -1,0 +1,71 @@
+name: Refresh Rotary International news
+on:
+  schedule:
+    - cron: "23 5,17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rotary-ri-news
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'RC-Silesia/WEBSITE' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Verify the existing Pages publishing target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = legacy
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .source.branch)" = main
+          test "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .source.path)" = /
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Download and validate the official RSS
+        id: refresh
+        continue-on-error: true
+        run: npm run sync:rotary-ri
+      - run: node staging/layer-navigator/build-manifest.cjs
+      - run: npm run ci:gates
+      - run: npx playwright install --with-deps chromium
+      - run: node staging/layer-navigator/checks/security.mjs --out="${{ runner.temp }}/ri-news-checks/security"
+      - run: node staging/layer-navigator/checks/full-ui-flows.mjs --out="${{ runner.temp }}/ri-news-checks/flows"
+      - run: node staging/layer-navigator/checks/carousel-playback.mjs --out="${{ runner.temp }}/ri-news-checks/carousel"
+      - name: Publish only the validated snapshot and its fingerprints
+        id: publish
+        run: |
+          git add -- staging/layer-navigator/assets/data/rotary-ri-news.json staging/layer-navigator/rotary-ri-news-data.js staging/layer-navigator/index.html staging/layer-navigator/MANIFEST.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh validated Rotary International news snapshot"
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Request Pages rebuild (token pushes do not trigger it)
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ri-news-checks
+          path: ${{ runner.temp }}/ri-news-checks
+          if-no-files-found: warn
+      - name: Report source outage after publishing the preserved cache
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "RSS refresh failed. The last successful content and date were preserved."
+          exit 1

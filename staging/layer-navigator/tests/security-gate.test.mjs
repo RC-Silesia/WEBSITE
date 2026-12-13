@@ -6,7 +6,7 @@ import test from "node:test";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { buildMutant, removeDir } from "../checks/lib/harness.mjs";
+import { appUrl, buildMutant, removeDir, startAppServer, stopAppServer } from "../checks/lib/harness.mjs";
 import { fileURLToPath } from "node:url";
 import { SECURITY_CHECKS } from "../checks/lib/security-checks.mjs";
 import { loadApp } from "./load-app.mjs";
@@ -72,6 +72,17 @@ test("public communications: 68 entries, stable ordering, search and safe contex
   const data = readFileSync(join(appDir, "rotary-updates-data.js"), "utf8");
   assert.doesNotMatch(data, /messageId|displayUrl|mail\.google|@|tracking|unsubscribe|recipient/i);
 });
+
+test("RI freshness is distinct from forwarding dates and exposes failures or stale snapshots", () => {
+  const app = loadApp();
+  assert(app.run("window.RCS_RI_NEWS_DATA.entries.length > 0 && window.RCS_RI_NEWS_DATA.entries.length <= 12"));
+  assert.equal(app.run("window.RCS_UPDATES.newsStatus(Date.parse(window.RCS_RI_NEWS_DATA.fetchedAt)).kind"), "ok");
+  assert.equal(app.run("window.RCS_UPDATES.newsStatus(Date.parse(window.RCS_RI_NEWS_DATA.fetchedAt) + 49 * 3600000).kind"), "stale");
+  app.run("window.RCS_RI_NEWS_DATA.status = 'error'");
+  assert.equal(app.run("window.RCS_UPDATES.newsStatus().kind"), "error");
+  app.run("window.RCS_RI_NEWS_DATA.entries = []");
+  assert.equal(app.run("window.RCS_UPDATES.newsStatus().kind"), "empty");
+});
 test("local assets and dimensions cannot inject attributes or traverse directories", () => {
   const app = loadApp();
   for (const bad of ["assets/../app.js", "assets/..\n", "//evil.test/x", "javascript:x", 'assets/x" onerror="x', "data:image/svg+xml,x", "https://evil.test/x"]) {
@@ -110,4 +121,24 @@ test("standalone and exported newsletters bind their inline stylesheet to its CS
     assert(!html.includes("unsafe-inline"));
     assert(html.includes("default-src 'none'"));
   }
+});
+
+test("browser test server supports bounded media ranges for native seeking", async () => {
+  await startAppServer();
+  try {
+    const video = loadApp().run("window.RCS_MATERIALS.video");
+    const url = new URL(video, appUrl(appDir));
+    const bytes = fs.readFileSync(path.join(appDir, video));
+    const partial = await fetch(url, { headers: { Range: "bytes=0-31" } });
+    assert.equal(partial.status, 206);
+    assert.equal(partial.headers.get("content-range"), "bytes 0-31/" + bytes.length);
+    assert.deepEqual(Buffer.from(await partial.arrayBuffer()), bytes.subarray(0, 32));
+    const head = await fetch(url, { method: "HEAD" });
+    assert.equal(Number(head.headers.get("content-length")), bytes.length);
+    assert.equal((await head.arrayBuffer()).byteLength, 0);
+    const invalid = await fetch(url, { headers: { Range: "bytes=" + bytes.length + "-" } });
+    assert.equal(invalid.status, 416);
+    const outside = await fetch(new URL("../app.js", appUrl(appDir)));
+    assert.equal(outside.status, 404);
+  } finally { await stopAppServer(); }
 });

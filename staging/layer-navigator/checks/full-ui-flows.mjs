@@ -54,7 +54,39 @@ else {
         await page.waitForFunction(() => document.querySelector("[data-carousel-count]").textContent === "2 / 10");
         await client.detach();
       }
+      await go("about-meetings");
+      const meeting = page.locator("#contentView").getByRole("link", { name: "Zapytaj o spotkanie", exact: true });
+      assert.equal(await meeting.getAttribute("href"), "#contact-meeting", "Meeting inquiry must not launch a system mail handler");
+      await meeting.click();
+      assert.equal(await page.locator("#contentView h1").textContent(), "Zapytaj o spotkanie");
+      for (const [method, host, subjectKey] of [["gmail", "mail.google.com", "su"], ["outlook", "outlook.live.com", "subject"]]) {
+        const link = page.locator('[data-email-method="' + method + '"]');
+        const destination = new URL(await link.getAttribute("href"));
+        assert.equal(destination.protocol, "https:");
+        assert.equal(destination.host, host);
+        assert.equal(destination.searchParams.get("to"), "silesia@rotary.org.pl");
+        assert.equal(destination.searchParams.get(subjectKey), "Spotkanie RC Silesia");
+        assert.equal(await link.getAttribute("target"), "_blank");
+      }
+      assert.equal(await page.locator("[data-email-method=system]").getAttribute("href"), "mailto:silesia@rotary.org.pl?subject=Spotkanie%20RC%20Silesia");
+      await page.evaluate(() => {
+        Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+          writeText: async (value) => { window.__testEmailCopied = value; }
+        } });
+      });
+      await page.locator("[data-copy-email]").click();
+      assert.equal(await page.evaluate(() => window.__testEmailCopied), "silesia@rotary.org.pl");
+      assert.match(await page.locator("[data-email-copy-status]").textContent(), /Skopiowano/);
+      await screenshot("meeting-contact");
       await go("rotary-updates");
+      assert.equal(await page.locator("#updates-tab-ri").getAttribute("aria-selected"), "true");
+      const newsCount = await page.evaluate(() => window.RCS_RI_NEWS_DATA.entries.length);
+      assert(newsCount > 0 && newsCount <= 12);
+      assert.equal(await page.locator(".ri-news-item").count(), newsCount);
+      for (const link of await page.locator(".ri-news-item a").all()) assert.equal(new URL(await link.getAttribute("href")).origin, "https://www.rotary.org");
+      await screenshot("ri-news");
+      await page.locator("#updates-tab-ri").press("ArrowRight");
+      assert.equal(await page.locator("#updates-tab-forwarded").getAttribute("aria-selected"), "true");
       assert.equal(await page.locator(".rotary-update").count(), 12);
       await page.locator("#updates-search").fill("polio");
       assert.equal(await page.locator(".rotary-update").count(), 2);
@@ -117,7 +149,8 @@ else {
       assert.deepEqual(foreign, []);
       assert.deepEqual(await page.evaluate(() => window.__csp), []);
       report.results.push({ viewport: name, status: "PASS", checks: ["carousel arrows", ...(name === "mobile" ? ["touch swipe"] : []),
-        "68 communications and filters", "RYE images", "nonblank offline map", "video metadata", "newsletter download", "documents", "local form privacy", "zero foreign requests", "zero CSP violations"], video: metadata });
+        "meeting inquiry stays on site", "webmail choices (links inspected, not opened)", "email copy (clipboard stub)",
+        "cached RI headlines", "source tabs and keyboard navigation", "68 communications and filters", "RYE images", "nonblank offline map", "video metadata", "newsletter download", "documents", "local form privacy", "zero foreign requests", "zero CSP violations"], video: metadata });
       await context.close();
     }
     report.result = "PASS";

@@ -10,15 +10,19 @@
     "check:runtime:v1.5.34": "node scripts/check-website-v1-5-34-runtime.mjs",
     "check:wcag:static": "node scripts/wcag-static-check.mjs",
     "check:governance": "npm run check:js && npm run check:staging-preview && npm run check:wcag:static",
-    "ci:gates": "npm run check:governance && npm run check:navigator && npm run test:navigator-security",
+    "ci:gates": "npm run check:governance && npm run check:navigator && npm run test:navigator-security && npm run test:rotary-ri",
     "test:navigator-security": "node --test staging/layer-navigator/tests/security-gate.test.mjs",
     "check:navigator-security": "node staging/layer-navigator/checks/security.mjs",
     "test:navigator-flows": "node staging/layer-navigator/checks/full-ui-flows.mjs",
+    "test:navigator-carousel": "node staging/layer-navigator/checks/carousel-playback.mjs",
+    "sync:rotary-ri": "node scripts/sync-rotary-ri.mjs",
+    "test:rotary-ri": "node --test scripts/rotary-ri-feed.test.mjs",
     "newsletter": "node scripts/generate-newsletter.js",
     "optimize": "node scripts/optimize.js",
     "optimize:clean": "node scripts/optimize.js --clean"
   },
   "devDependencies": {
+    "fast-xml-parser": "5.12.1",
     "playwright": "1.63.0"
   },
   "dependencies": {

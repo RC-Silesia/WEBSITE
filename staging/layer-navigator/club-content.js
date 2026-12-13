@@ -33,7 +33,7 @@
     Object.assign(find("about-meetings"), {
       summary: "Zaproszenia, prelekcje i wydarzenia klubowe.",
       body: "Kalendarium obejmuje spotkania z gośćmi, wydarzenia charytatywne, uroczystości klubowe oraz rozpoczęcie programu ROTARY for PLANET. O termin kolejnego spotkania zapytaj klub.",
-      sourceNote, actions: [internal("Zobacz wydarzenia", "events"), { label: "Zapytaj o spotkanie", href: "mailto:silesia@rotary.org.pl?subject=Spotkanie%20RC%20Silesia" }]
+      sourceNote, actions: [internal("Zobacz wydarzenia", "events"), internal("Zapytaj o spotkanie", "contact-meeting")]
     });
     Object.assign(find("projects-education"), { actions: [internal("Wymiana młodzieży RYE", "rye"), internal("Rotaract", "rotaract")] });
     Object.assign(find("rotary-for-planet"), {

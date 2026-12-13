@@ -21,6 +21,7 @@ async function walk(page, inspect = null) {
     await settle(page);
     pages += 1;
     if (id === "rotary-updates") {
+      await page.click("#updates-tab-forwarded");
       while (await page.locator("[data-updates-more]").isVisible()) await page.click("[data-updates-more]");
     }
     if (inspect) await inspect(id);
@@ -179,6 +180,7 @@ export const SECURITY_CHECKS = [
           poison(window.RCS_MATERIALS);
           poison(window.RCS_FEATURE_DATA);
           poison(window.RCS_ROTARY_UPDATES_DATA);
+          poison(window.RCS_RI_NEWS_DATA);
           return fields;
         }, { payload: PAYLOAD, badUrl: BAD_URL });
         if (injected < 100) throw new Inconclusive(`za mało pól z ładunkiem (${injected}); sonda nie dotarła do danych`);
@@ -216,7 +218,8 @@ export const SECURITY_CHECKS = [
       { name: "adres źródła bez sprawdzenia protokołu", ops: [{ file: "app.js", find: 'return url.protocol === "https:" ? url.href : null;', replace: "return url.href;" }] },
       { name: "tytuł karty eksperckiej bez escapowania", ops: [{ file: "app.js", find: "<strong>${escapeHtml(card.title)}</strong>", replace: "<strong>${card.title}</strong>" }] },
       { name: "tytuł bez escapowania tylko na jednej, nie ostatniej stronie", ops: [{ file: "app.js", find: "<h1>${escapeHtml(node.label)}</h1>", replace: '<h1>${node.id === "about" ? node.label : escapeHtml(node.label)}</h1>' }] },
-      { name: "tytul komunikatu bez escapowania", ops: [{ file: "rotary-updates.js", find: "e(entry.title)", replace: "entry.title" }] }
+      { name: "tytul komunikatu bez escapowania", ops: [{ file: "rotary-updates.js", find: "e(entry.title) + '</h2>'", replace: "entry.title + '</h2>'" }] },
+      { name: "tytul wiadomosci RSS bez escapowania", ops: [{ file: "rotary-updates.js", find: "const title = e(entry.title);", replace: "const title = entry.title;" }] }
     ]
   },
   {

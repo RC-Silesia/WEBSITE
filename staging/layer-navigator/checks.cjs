@@ -14,7 +14,7 @@ const context = vm.createContext({
   URL,
   Intl
 });
-for (const name of ['security.js', 'rotary-updates-data.js', 'materials.js', 'club-content.js', 'feature-data.js', 'planting-data.js', 'planting-map.js', 'navigation.js', 'experience.js', 'interactive.js', 'organization.js', 'rotary-updates.js', 'release.js', 'app.js']) {
+for (const name of ['security.js', 'rotary-ri-news-data.js', 'rotary-updates-data.js', 'materials.js', 'club-content.js', 'feature-data.js', 'planting-data.js', 'planting-map.js', 'navigation.js', 'experience.js', 'interactive.js', 'organization.js', 'rotary-updates.js', 'release.js', 'app.js']) {
   new vm.Script(fs.readFileSync(path.join(root, name), 'utf8'), { filename: name }).runInContext(context);
 }
 const evaluate = (code) => vm.runInContext(code, context);
@@ -69,6 +69,16 @@ assert.equal(evaluate('window.RCS_CLUB.resolveNodeId("planet")'), 'rotary-for-pl
 assert.equal(context.window.RCS_FEATURE_DATA.contactTopics.length, 9);
 assert.equal(Object.keys(context.window.RCS_FEATURE_DATA.contactGroups).length, 8);
 assert(renderFeature('contact').includes('data-local-form="contact"'));
+const meetingAction = nodes.find((n) => n.id === 'about-meetings').actions.find((action) => action.label === 'Zapytaj o spotkanie');
+assert.equal(meetingAction.nodeId, 'contact-meeting');
+assert(!meetingAction.href, 'Meeting inquiry must stay on the site');
+for (const id of ['contact', 'contact-meeting']) {
+  const html = renderFeature(id);
+  assert(html.includes('data-email-method="gmail"'));
+  assert(html.includes('data-email-method="outlook"'));
+  assert(html.includes('data-copy-email'));
+  assert(html.includes('Aplikacja pocztowa w systemie'));
+}
 assert(renderFeature('contact').includes('data-contact-panel="planet-location"'));
 assert(renderFeature('support').includes('data-local-form="membership"'));
 assert(renderFeature('support').includes('data-local-form="event"'));

@@ -14,6 +14,11 @@
       "sha256": "2c9ed9ef2a9e5e32b94224dc56c1022a2b3caee1d30f91854bffd637a6499d99"
     },
     {
+      "path": "assets/data/rotary-ri-news.json",
+      "bytes": 3163,
+      "sha256": "0c81383d6cf678eda623c235c0e6cf6e111241dc772e5d496ad8a1c02830c971"
+    },
+    {
       "path": "assets/docs/Porozumienie_ramowe_RC_Silesia_SOB_D1-D14_ze_statutami_i_analiza.pdf",
       "bytes": 734654,
       "sha256": "ca81f9d13e25acfb87253d262584f63a20cd685d6e481db1de54d6b259d9e8c5"
@@ -140,23 +145,28 @@
     },
     {
       "path": "checks.cjs",
-      "bytes": 13929,
-      "sha256": "e16b9d30d04198d5c176b492c1a953f05940cd4b5ce412e9117bbf3b461a8412"
+      "bytes": 14512,
+      "sha256": "c516bb548a133ca8ac97913daa8826b8b2be3033b3204203af285f65996656ba"
+    },
+    {
+      "path": "checks/carousel-playback.mjs",
+      "bytes": 9745,
+      "sha256": "cd84bb61fd79f600013b04f35c2c6185d498c505726837a1c508432d66929bd8"
     },
     {
       "path": "checks/full-ui-flows.mjs",
-      "bytes": 8177,
-      "sha256": "123cdbd7d3eb41ea68759b9a3a85f75485bd68da03ea6f7f7da73a985eab5629"
+      "bytes": 10732,
+      "sha256": "7ef2b859b3ed88ea5be6443d31c0b5442fbaefb010b16c08a34f108cf027b7a1"
     },
     {
       "path": "checks/lib/harness.mjs",
-      "bytes": 14400,
-      "sha256": "a005b69211d19d732fed8ea8bd605c6cc03f3ba5164d17a3206ab3710d4f8865"
+      "bytes": 15237,
+      "sha256": "86b89ca07fed7c13193e70edb5d30b06ce805eb758c062ea67f7314f9176c1d9"
     },
     {
       "path": "checks/lib/security-checks.mjs",
-      "bytes": 19732,
-      "sha256": "bf16bc6631bca3994b4cd130337bbe046b05ce866f39ec39eba2c4bb3000a5ee"
+      "bytes": 20017,
+      "sha256": "9567ab6d3ed9d6d7b354514ca8de6d78d4822b659dbee36a8d73717262aad23b"
     },
     {
       "path": "checks/security.mjs",
@@ -165,8 +175,8 @@
     },
     {
       "path": "club-content.js",
-      "bytes": 17912,
-      "sha256": "81b7cd5cd93b54fa0e1d37bb53bf42e8658c8af764f7136daa7d43579495dbbe"
+      "bytes": 17859,
+      "sha256": "bd279ac95c9d5b4d181e4ec05df62e14d6e8d36e7e17f44779536feba83c6af4"
     },
     {
       "path": "club.css",
@@ -185,18 +195,18 @@
     },
     {
       "path": "index.html",
-      "bytes": 12794,
-      "sha256": "e592d16ff50ab1580729ae533d857044f3add213291127936d55e18095668f75"
+      "bytes": 12862,
+      "sha256": "46143c166bd7ef1fb080390ca084786e4300b46f667a4d83f4706aa86d5028fa"
     },
     {
       "path": "interactive.css",
-      "bytes": 8207,
-      "sha256": "47e75a6be5203701c58ee8cb52aed8675e24f8c45f5b394de9a0a9e38416d125"
+      "bytes": 8538,
+      "sha256": "a1727d20dcdc4d8620fd659b1b9b670b3c1370e3f5436f161a5e2ec86c4dc99d"
     },
     {
       "path": "interactive.js",
-      "bytes": 25834,
-      "sha256": "cd82c33e261dea8133bdf70ae5c048cfd7c5924f5865b3c69bc464cd7256673b"
+      "bytes": 29380,
+      "sha256": "65424eb545e48eabd609262ed32de7cedfd33f81259962b6f9f3d8ba24ce2b1b"
     },
     {
       "path": "materials.js",
@@ -235,8 +245,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3727,
-      "sha256": "dc02d21c47f7074d6acade3fa8b1105e29c3b5f8dd7a92b2d0d6b145d5d7bb36"
+      "bytes": 4343,
+      "sha256": "900832dc5a0877d97d002d6725a031e7175c7bc19eaaebeef4c5d553bc7616be"
     },
     {
       "path": "release.js",
@@ -249,14 +259,19 @@
       "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
     },
     {
+      "path": "rotary-ri-news-data.js",
+      "bytes": 3254,
+      "sha256": "6ea60a76d399e51642ab2c847b53696745c7e0e2f040c6a17e28449eca76571d"
+    },
+    {
       "path": "rotary-updates-data.js",
       "bytes": 16662,
       "sha256": "2849417acbe1ade9248c9da3afc468cd837745881657e6b9f38096835fe70d60"
     },
     {
       "path": "rotary-updates.js",
-      "bytes": 5524,
-      "sha256": "c862494902de730dc43790781a5d5bba4354bb56d47caaa7a9f5c033275e9cce"
+      "bytes": 9614,
+      "sha256": "c28c9ae61e4c00e3a6c028bb3e655acab7abbd4234741b202903d72a82a6493a"
     },
     {
       "path": "security.js",
@@ -270,13 +285,13 @@
     },
     {
       "path": "tests/load-app.mjs",
-      "bytes": 1152,
-      "sha256": "cc474b63b6e8d63bceadeec25cfea1aefdbef864623326b85ed870c93d6abb11"
+      "bytes": 1178,
+      "sha256": "1311777e5ebbdaee3818431540bcc78efc6a2b8e55e5bc7c36df77d31a4f5bb0"
     },
     {
       "path": "tests/security-gate.test.mjs",
-      "bytes": 6652,
-      "sha256": "f3bee6dc85e281e8a89f6d530b1a7c48e937ffb5297e2f7c09ad35742eee0c13"
+      "bytes": 8503,
+      "sha256": "8bd6cd30608eef92744c32c4f2fec8ceb842707819932b48553fb35db344a974"
     },
     {
       "path": "vendor/leaflet/images/layers-2x.png",

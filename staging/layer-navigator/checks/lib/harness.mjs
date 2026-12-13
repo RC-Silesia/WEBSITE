@@ -7,7 +7,7 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 
-export const APP_FILES = ["release.js","newsletter.html","index.html","app.js","styles.css","club.css","interactive.css","security.js","materials.js","club-content.js","feature-data.js","interactive.js","organization.js","navigation.js","experience.js","planting-data.js","poland-outline.js","planting-map.js","rotary-updates-data.js","rotary-updates.js"];
+export const APP_FILES = ["rotary-ri-news-data.js","release.js","newsletter.html","index.html","app.js","styles.css","club.css","interactive.css","security.js","materials.js","club-content.js","feature-data.js","interactive.js","organization.js","navigation.js","experience.js","planting-data.js","poland-outline.js","planting-map.js","rotary-updates-data.js","rotary-updates.js"];
 // Pliki wydania, obecne tylko w paczce.
 export const RELEASE_FILES = ["release.js"];
 export const DESKTOP = { width: 1440, height: 900 };
@@ -212,13 +212,26 @@ export async function startAppServer() {
     const match = /^\/a(\d+)\/(.*)$/.exec(decodeURIComponent(url.pathname));
     const root = match && served.get(Number(match[1]));
     const file = root && path.resolve(root, match[2] || "index.html");
-    if (request.method !== "GET" || !file || !file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+    if (!["GET", "HEAD"].includes(request.method) || !file || !file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
       response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
       response.end("nie ma");
       return;
     }
-    response.writeHead(200, { "content-type": CONTENT_TYPES[path.extname(file)] || "application/octet-stream", "cache-control": "no-store" });
-    fs.createReadStream(file).pipe(response);
+    const size = fs.statSync(file).size;
+    const headers = { "content-type": CONTENT_TYPES[path.extname(file)] || "application/octet-stream",
+      "cache-control": "no-store", "accept-ranges": "bytes" };
+    const range = request.headers.range && /^bytes=(\d+)-(\d*)$/.exec(request.headers.range);
+    let start = 0, end = size - 1;
+    if (range) { start = Number(range[1]); end = range[2] ? Math.min(Number(range[2]), end) : end; }
+    if (range && (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end || start >= size)) {
+      response.writeHead(416, { ...headers, "content-range": `bytes */${size}` });
+      response.end();
+      return;
+    }
+    if (range) headers["content-range"] = `bytes ${start}-${end}/${size}`;
+    response.writeHead(range ? 206 : 200, { ...headers, "content-length": Math.max(0, end - start + 1) });
+    if (request.method === "HEAD" || !size) response.end();
+    else fs.createReadStream(file, { start, end }).pipe(response);
   });
   await new Promise((resolve, reject) => {
     instance.once("error", reject);

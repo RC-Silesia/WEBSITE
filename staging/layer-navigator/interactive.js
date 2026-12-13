@@ -11,6 +11,7 @@
   let carouselIndex = 0;
   let carouselTimer = null;
   let carouselPlaying = false;
+  let carouselCleanup = null;
   const supportTabs = { donation: "Darowizna", membership: "Składka członkowska", event: "Wydarzenie / partnerstwo" };
 
   function extend(nodes) {
@@ -19,6 +20,12 @@
         if (item.id === "contact") {
           item.summary = "Spotkania, członkostwo, partnerstwa, media i ROTARY for PLANET.";
           item.body = "Wybierz temat kontaktu z RC Silesia. Formularz jest lokalną makietą bez wysyłki; bezpośredni kontakt pozostaje dostępny e-mailem.";
+          item.actions = item.actions.filter((action) => !action.href?.startsWith("mailto:"));
+        }
+        if (item.id === "contact-meeting") {
+          item.summary = "Terminy i udział w spotkaniach RC Silesia.";
+          item.body = "Kontakt z klubem w sprawie najbliższego spotkania.";
+          item.actions = [{ label: "Pełny kontakt z klubem", nodeId: "contact" }];
         }
         if (item.id === "support") item.body = "Darowizna, składka i wpłata na wydarzenie mają różny charakter księgowy. Moduł przygotowuje instrukcję i tytuł wpłaty, ale nie realizuje transakcji online.";
         if (item.id === "formal-data") item.actions = [
@@ -38,7 +45,7 @@
   }
 
   function stopCarousel() {
-    if (carouselTimer) clearInterval(carouselTimer);
+    if (carouselTimer !== null) clearTimeout(carouselTimer);
     carouselTimer = null;
     carouselPlaying = false;
     const play = document.querySelector?.('[data-carousel-play]');
@@ -47,6 +54,8 @@
 
   function beforeRender(scope) {
     stopCarousel();
+    carouselCleanup?.();
+    carouselCleanup = null;
     scope.querySelectorAll("form[data-local-form]").forEach((form) => {
       const store = form.dataset.localForm === "contact" ? draft.contact : draft.support;
       for (const field of form.elements) {
@@ -65,6 +74,28 @@
     return `<label for="${id}">${label}<input type="${field.type === "email" ? "email" : "text"}" id="${id}" name="${e(field.name)}" value="${e(value)}"></label>`;
   }
 
+  function renderMailContact(e, subject = "") {
+    const address = "silesia@rotary.org.pl";
+    const gmail = new URL("https://mail.google.com/mail/");
+    gmail.searchParams.set("view", "cm");
+    gmail.searchParams.set("fs", "1");
+    gmail.searchParams.set("to", address);
+    if (subject) gmail.searchParams.set("su", subject);
+    const outlook = new URL("https://outlook.live.com/mail/0/deeplink/compose");
+    outlook.searchParams.set("to", address);
+    if (subject) outlook.searchParams.set("subject", subject);
+    const system = `mailto:${address}${subject ? "?subject=" + encodeURIComponent(subject) : ""}`;
+    return `<section class="email-contact" aria-labelledby="email-contact-heading">
+      <h2 id="email-contact-heading">Kontakt e-mail</h2><p><strong>${e(address)}</strong></p>
+      <div class="node-actions">
+        <a class="node-action-link" href="${e(gmail.href)}" target="_blank" rel="noopener noreferrer" data-email-method="gmail">Gmail w przeglądarce</a>
+        <a class="node-action-link" href="${e(outlook.href)}" target="_blank" rel="noopener noreferrer" data-email-method="outlook">Outlook w przeglądarce</a>
+        <button class="node-action-link" type="button" data-copy-email>Skopiuj adres</button>
+        <a class="node-action-link" href="${e(system)}" data-email-method="system">Aplikacja pocztowa w systemie</a>
+      </div><p data-email-copy-status role="status" aria-live="polite"></p>
+    </section>`;
+  }
+
   function renderContact(e) {
     return `<section class="local-form-section" aria-labelledby="contact-form-heading">
       <div class="section-toolbar"><h2 id="contact-form-heading">Kontakt z klubem</h2><span class="editorial-badge">Makieta · bez wysyłki</span></div>
@@ -79,7 +110,7 @@
         <details class="feature-disclosure"><summary>Prywatność formularza</summary><p>Administratorem korespondencji kierowanej do klubu jest Rotary Klub Silesia, ul. Golfowa 2, Mikołów; kontakt: silesia@rotary.org.pl. Ta makieta nie wysyła formularza i nie zapisuje danych w localStorage, cookies ani na serwerze. Wpisy pozostają w pamięci bieżącej karty do jej przeładowania. Zasady obsługi korespondencji e-mail opisuje polityka prywatności klubu.</p><a href="https://rc-silesia.github.io/WEBSITE/privacy.html">Polityka prywatności korespondencji</a></details>
         <label class="check-field"><input name="privacy" type="checkbox" ${draft.contact.privacy ? "checked" : ""} required>Zapoznałem się z informacją o makiecie i prywatności.</label>
         <label class="check-field"><input name="updates" type="checkbox" ${draft.contact.updates ? "checked" : ""}>Interesują mnie informacje o wydarzeniach i projektach (pole demonstracyjne).</label>
-        <div class="node-actions"><button class="node-action-link" type="submit">Sprawdź zgłoszenie</button><a class="node-action-link" href="mailto:silesia@rotary.org.pl">Napisz e-mail do klubu</a><button type="reset" class="plain-button">Wyczyść formularz</button></div>
+        <div class="node-actions"><button class="node-action-link" type="submit">Sprawdź zgłoszenie</button><button type="reset" class="plain-button">Wyczyść formularz</button></div>
         <p data-contact-status role="status" aria-live="polite"></p>
       </form>
     </section>`;
@@ -165,7 +196,8 @@
   }
 
   function render(id, state, e, existing) {
-    if (id === "contact") return renderContact(e);
+    if (id === "contact") return renderMailContact(e) + renderContact(e);
+    if (id === "contact-meeting") return renderMailContact(e, "Spotkanie RC Silesia");
     if (id === "support") return renderSupport(e);
     if (id === "formal-data") return `${bankDetails(e, "formal-account")}${existing}`;
     if (id === "home") return renderCarousel(e) + `<section class="home-next"><h2>Z kalendarium</h2>${materials.events.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map((item) => `<a href="#events" data-action="navigate" data-node-id="events"><time datetime="${item.date}">${item.date.split("-").reverse().join(".")}</time><strong>${e(item.title)}</strong></a>`).join("")}</section>`;
@@ -196,6 +228,8 @@
   }
 
   function mount(scope, id, e) {
+    scope.querySelector('[data-copy-email]')?.addEventListener('click', () =>
+      copy('silesia@rotary.org.pl', scope.querySelector('[data-email-copy-status]')));
     const contact = scope.querySelector('[data-local-form="contact"]');
     if (contact) {
       contact.querySelector('#contact-topic').addEventListener('change', (event) => {
@@ -268,12 +302,46 @@
       const stage = carousel.querySelector('[data-carousel-stage]');
       const play = carousel.querySelector('[data-carousel-play]');
       const stop = () => { stopCarousel(); play.textContent = 'Uruchom pokaz'; play.setAttribute('aria-pressed', 'false'); };
+      let detachVideo = () => {};
+      const clearAdvance = () => {
+        if (carouselTimer !== null) clearTimeout(carouselTimer);
+        carouselTimer = null;
+      };
+      const schedule = () => {
+        clearAdvance();
+        const video = stage.querySelector('video');
+        // Keep the requested show running, but never replace a film during playback.
+        if (!carouselPlaying || document.hidden || !carousel.isConnected || video && !video.paused && !video.ended && !video.error) return;
+        carouselTimer = setTimeout(() => { carouselTimer = null; go(1, false); }, 8000);
+      };
+      const bindVideo = () => {
+        const video = stage.querySelector('video');
+        if (!video) return;
+        const ended = () => { if (carouselPlaying && !document.hidden) go(1, false); };
+        const events = { play: schedule, pause: schedule, error: schedule, seeking: clearAdvance, seeked: schedule, ended };
+        for (const [name, handler] of Object.entries(events)) video.addEventListener(name, handler);
+        detachVideo = () => {
+          for (const [name, handler] of Object.entries(events)) video.removeEventListener(name, handler);
+          detachVideo = () => {};
+        };
+      };
       const go = (step, manual = true) => {
+        clearAdvance();
+        detachVideo();
         stage.querySelectorAll('video').forEach((video) => video.pause());
         if (manual) stop();
         carouselIndex = (carouselIndex + step + safeSlides().length) % safeSlides().length;
         stage.innerHTML = carouselSlide(e);
         carousel.querySelector('[data-carousel-count]').textContent = `${carouselIndex + 1} / ${safeSlides().length}`;
+        bindVideo();
+        schedule();
+      };
+      bindVideo();
+      document.addEventListener('visibilitychange', schedule);
+      carouselCleanup = () => {
+        document.removeEventListener('visibilitychange', schedule);
+        detachVideo();
+        stage.querySelectorAll('video').forEach((video) => video.pause());
       };
       carousel.querySelectorAll('[data-carousel-step]').forEach((button) => button.addEventListener('click', () => go(Number(button.dataset.carouselStep))));
       play.addEventListener('click', () => {
@@ -281,10 +349,9 @@
         carouselPlaying = true;
         play.textContent = 'Pauza';
         play.setAttribute('aria-pressed', 'true');
-        carouselTimer = setInterval(() => go(1, false), 8000);
+        schedule();
       });
-      carousel.addEventListener('focusin', (event) => { if (event.target !== play) stop(); });
-      carousel.addEventListener('mouseenter', stop);
+      carousel.addEventListener('focusin', (event) => { if (event.target !== play && event.target.matches(':focus-visible')) stop(); });
       carousel.addEventListener('keydown', (event) => {
         if (event.target.closest('video, input, select, textarea, a')) return;
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); go(event.key === 'ArrowRight' ? 1 : -1); }
@@ -303,7 +370,7 @@
       }, { passive: true });
       let pointer = null;
       carousel.addEventListener('pointerdown', (event) => {
-        if (event.pointerType === 'touch') { stop(); return; }
+        if (event.pointerType === 'touch') return;
         if (event.button !== 0 || event.target.closest('button, a, video, input, textarea, select')) return;
         pointer = { x: event.clientX, y: event.clientY, time: Date.now() };
         carousel.setPointerCapture(event.pointerId);
@@ -335,7 +402,6 @@
     if (!top) return;
     const update = () => { top.hidden = window.scrollY < 450; };
     window.addEventListener('scroll', update, { passive: true });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) stopCarousel(); });
     top.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       document.querySelector('#main')?.focus({ preventScroll: true });

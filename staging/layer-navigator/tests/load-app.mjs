@@ -7,7 +7,7 @@ export function loadApp() {
   const storage = { getItem: () => null, setItem() {}, removeItem() {} };
   const context = vm.createContext({ window: { addEventListener() {} }, document: { addEventListener() {} },
     localStorage: storage, sessionStorage: storage, console, URL, Intl });
-  for (const file of ["security.js", "release.js", "materials.js", "club-content.js", "feature-data.js",
+  for (const file of ["security.js", "rotary-ri-news-data.js", "release.js", "materials.js", "club-content.js", "feature-data.js",
     "planting-data.js", "poland-outline.js", "planting-map.js", "navigation.js", "experience.js", "interactive.js",
     "organization.js", "rotary-updates-data.js", "rotary-updates.js", "app.js"]) {
     new vm.Script(fs.readFileSync(path.join(root, file), "utf8"), { filename: file }).runInContext(context);
