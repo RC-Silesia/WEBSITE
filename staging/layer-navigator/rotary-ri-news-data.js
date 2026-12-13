@@ -4,11 +4,11 @@ window.RCS_RI_NEWS_DATA = {
   "sourceUrl": "https://www.rotary.org/rss.xml",
   "publisher": "Rotary International",
   "language": "en",
-  "fetchedAt": "2026-12-13T02:09:04.728Z",
-  "lastAttemptAt": "2026-12-13T02:09:04.728Z",
+  "fetchedAt": "2026-12-13T02:20:30.786Z",
+  "lastAttemptAt": "2026-12-13T02:20:30.786Z",
   "status": "ok",
   "errorCode": null,
-  "feedSha256": "71d68e60eca09615ad9637275d78989292d50e71a8952496a71f4d5f0dd5d624",
+  "feedSha256": "26e420a597de4ebb46777a7d16499b90eda4271027db537dc04db34978d0c202",
   "contentSha256": "e0e5fd5f034a24354122c61bbffbb698b1e629891e7c90c1641c60064367fd10",
   "entries": [
     {
