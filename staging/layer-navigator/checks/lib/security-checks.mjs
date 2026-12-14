@@ -181,6 +181,8 @@ export const SECURITY_CHECKS = [
           poison(window.RCS_FEATURE_DATA);
           poison(window.RCS_ROTARY_UPDATES_DATA);
           poison(window.RCS_RI_NEWS_DATA);
+          window.RCS_EDITORIAL_DATA.entries.push({ id: '00000000-0000-4000-8000-000000000001', type: 'communication', sectionId: 'news', title: 'Editorial fixture', summary: 'Synthetic summary', body: 'Synthetic body' });
+          poison(window.RCS_EDITORIAL_DATA);
           return fields;
         }, { payload: PAYLOAD, badUrl: BAD_URL });
         if (injected < 100) throw new Inconclusive(`za mało pól z ładunkiem (${injected}); sonda nie dotarła do danych`);
@@ -219,7 +221,8 @@ export const SECURITY_CHECKS = [
       { name: "tytuł karty eksperckiej bez escapowania", ops: [{ file: "app.js", find: "<strong>${escapeHtml(card.title)}</strong>", replace: "<strong>${card.title}</strong>" }] },
       { name: "tytuł bez escapowania tylko na jednej, nie ostatniej stronie", ops: [{ file: "app.js", find: "<h1>${escapeHtml(node.label)}</h1>", replace: '<h1>${node.id === "about" ? node.label : escapeHtml(node.label)}</h1>' }] },
       { name: "tytul komunikatu bez escapowania", ops: [{ file: "rotary-updates.js", find: "e(entry.title) + '</h2>'", replace: "entry.title + '</h2>'" }] },
-      { name: "tytul wiadomosci RSS bez escapowania", ops: [{ file: "rotary-updates.js", find: "const title = e(entry.title);", replace: "const title = entry.title;" }] }
+      { name: "tytul wiadomosci RSS bez escapowania", ops: [{ file: "rotary-updates.js", find: "const title = e(entry.title);", replace: "const title = entry.title;" }] },
+      { name: "tytul komunikatu redakcyjnego bez escapowania", ops: [{ file: "editorial.js", find: '<h2>${e(item.title)}</h2>', replace: '<h2>${item.title}</h2>' }] }
     ]
   },
   {

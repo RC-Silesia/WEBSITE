@@ -33,7 +33,7 @@
     Object.assign(find("about-meetings"), {
       summary: "Zaproszenia, prelekcje i wydarzenia klubowe.",
       body: "Kalendarium obejmuje spotkania z gośćmi, wydarzenia charytatywne, uroczystości klubowe oraz rozpoczęcie programu ROTARY for PLANET. O termin kolejnego spotkania zapytaj klub.",
-      sourceNote, actions: [internal("Zobacz wydarzenia", "events"), internal("Zapytaj o spotkanie", "contact-meeting")]
+      sourceNote, actions: [internal("Zobacz wydarzenia", "events"), { ...internal("Zapytaj o spotkanie", "contact-meeting"), primary: true }]
     });
     Object.assign(find("projects-education"), { actions: [internal("Wymiana młodzieży RYE", "rye"), internal("Rotaract", "rotaract")] });
     Object.assign(find("rotary-for-planet"), {
@@ -113,7 +113,7 @@
     if (id === "home") return `<section class="home-material"><h2>RC Silesia w działaniu</h2>${figure(data.gallery[0], e)}<div class="home-next"><h2>Z kalendarium</h2>${data.events.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map((item) => `<a href="#events" data-action="navigate" data-node-id="events"><time datetime="${e(item.date)}">${item.date.split("-").reverse().join(".")}</time><strong>${e(item.title)}</strong><span>${statusLabels[eventStatus(item.date)]}</span></a>`).join("")}</div></section>`;
     if (id === "rye") {
       const farewell = data.events.find((item) => item.date === "2026-06-16");
-      return `<p class="material-note">${publicationNote}</p>${gallery(data.gallery.filter((image) => image.category === "rye"), e)}<section class="raymundo-material"><h2>Pożegnanie Raymundo</h2><p>16 czerwca 2026 · Pole Golfowe w Mikołowie</p>${figure(farewell.image, e, true)}${figure(data.gallery[0], e)}</section>`;
+      return `<section class="raymundo-material"><h2>Pożegnanie Raymundo</h2><p>16 czerwca 2026 · Pole Golfowe w Mikołowie</p>${figure(farewell.image, e, true)}${figure(data.gallery[0], e)}</section>`;
     }
     if (id === "gallery") return `<p class="material-note">${publicationNote}</p><div class="section-toolbar"><div class="segmented-control" role="group" aria-label="Kategorie galerii">${Object.entries(galleryLabels).map(([key, label]) => `<button type="button" data-action="gallery-filter" data-category="${key}" aria-pressed="${state.galleryCategory === key}">${label}</button>`).join("")}</div></div>${gallery(data.gallery.filter((item) => state.galleryCategory === "all" || item.category === state.galleryCategory), e)}`;
     if (id === "events") return `<p class="material-note">Kalendarium nie stanowi pełnego archiwum klubu. Statusy wynikają z dat wydarzeń w strefie Europe/Warsaw; akceptacja redakcyjna materiałów pozostaje odrębną kwestią.</p>${renderEvents(state.eventFilter, e, state.eventType || "all")}`;
@@ -123,7 +123,7 @@
       <section><h2>Składka członkowska</h2><p>Składka jest rozliczana oddzielnie od darowizn. Kwotę, okres i tytuł wpłaty potwierdza klub.</p><a class="node-action-link" href="mailto:silesia@rotary.org.pl?subject=Sk%C5%82adka%20cz%C5%82onkowska">Zapytaj o składkę</a></section>
       <section><h2>Wydarzenia i partnerstwo</h2><p>Udział w wydarzeniu, sponsoring, wsparcie rzeczowe lub współpraca instytucjonalna.</p><a class="node-action-link" href="mailto:silesia@rotary.org.pl?subject=Partnerstwo%20lub%20wydarzenie">Porozmawiaj o współpracy</a></section>
       </div><p class="material-note">Brak aktywnych płatności online. Moduł źródłowy jest makietą bez realizacji transakcji. Dane do przelewu należy potwierdzić z klubem.</p>`;
-    if (id === "rotary-for-planet") return `<p class="material-note">${publicationNote}</p>${gallery(data.gallery.filter((image) => image.src.includes("group-linden") || image.category === "partners"), e)}<section class="club-film"><h2>Nasadzenie · 3 czerwca 2026</h2><video controls playsinline preload="metadata" aria-label="Film z działań RC Silesia przy nasadzeniu w ramach ROTARY for PLANET"><source src="${e(safe.localAsset(data.video))}" type="video/mp4" /></video></section>`;
+    if (id === "rotary-for-planet") return `<section class="club-film"><h2>Nasadzenie · 3 czerwca 2026</h2><video controls playsinline preload="metadata" aria-label="Film z działań RC Silesia przy nasadzeniu w ramach ROTARY for PLANET"><source src="${e(safe.localAsset(data.video))}" type="video/mp4" /></video></section>`;
     if (id === "international") return `<p class="material-note">${publicationNote}</p>${gallery(data.gallery.filter((image) => image.category === "international"), e)}`;
     if (id === "documents-policies") return `<div class="document-list">${data.documents.map((doc) => `<section><span class="editorial-badge">${e(doc.format)}</span><h2>${e(doc.title)}</h2><p>${e(doc.note)}</p><a class="node-action-link" href="${e(safe.href(doc.href))}" download>Pobierz ${e(doc.format)}</a></section>`).join("")}</div>`;
     return "";
@@ -132,8 +132,14 @@
   function newsletterDocument(e) {
     return `<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-urASJ7aXaJ7NAySQo7XyZTQJdX+2tHG7jPUR/qNDEqM='; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Newsletter RC Silesia | 20–27 maja 2026</title><style>
       *{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#26364d;font:16px/1.7 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:28px}header{border-bottom:4px solid #f7a81b;padding-bottom:20px;margin-bottom:28px}img{width:200px;height:auto}h1,h2,h3,h4{color:#17458f;line-height:1.35}h1{font-size:28px}h2{font-size:24px}h3{font-size:20px}h4{font-size:17px}section{margin:24px 0}.newsletter-entry{padding:10px 0;border-bottom:1px solid #d9e1ec}.editorial-badge{padding:5px 9px;background:#fff0c9;color:#644500}.material-note{font-size:14px;color:#526174}a{color:#17458f}
-      </style></head><body><main><header><img src="${e(data.logoDataUrl)}" width="480" height="248" alt="Rotary Klub Silesia, Dystrykt 2231"></header><h1>${e(data.newsletter.title)}</h1>${renderNewsletter(e)}<p><a href="${sourceBase}staging/index.html#social-hub">Newsletter i media na pełnej stronie RC Silesia</a></p></main></body></html>`;
+      </style></head><body><main><header><img src="${e(data.logoDataUrl)}" width="480" height="248" alt="Rotary Klub Silesia, Dystrykt 2231"></header><h1>${e(data.newsletter.title)}</h1>${renderNewsletter(e)}<p><a href="${sourceBase}staging/layer-navigator/#media">Newsletter i media RC Silesia</a></p></main></body></html>`;
   }
 
-  window.RCS_CLUB = { extend, render, eventStatus, newsletterDocument, resolveNodeId: (id) => aliases[id] || id || "home" };
+  function renderLead(id, e) {
+    const images = id === "rotary-for-planet" ? data.gallery.filter((image) => image.src.includes("group-linden") || image.category === "partners")
+      : id === "rye" ? data.gallery.filter((image) => image.category === "rye") : [];
+    return images.length ? `<section class="media-lead" aria-label="${id === "rye" ? "Wymiana młodzieży RYE" : "Działania ROTARY for PLANET"}">${gallery(images, e)}<p class="material-note">${publicationNote}</p></section>` : "";
+  }
+
+  window.RCS_CLUB = { extend, render, renderLead, eventStatus, newsletterDocument, resolveNodeId: (id) => aliases[id] || id || "home" };
 })();

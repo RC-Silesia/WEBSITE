@@ -10,6 +10,9 @@ The public root and the original staging page remain separate and unchanged.
 
 - Original public sections represented by 45 navigation nodes.
 - Original RC Silesia logo, Rotary blue and gold, responsive layer navigation.
+- Club-first header with six topic links, a gold meeting-inquiry action and an optional layer map.
+- White reading surfaces, local green PLANET accents, early PLANET/RYE photographs
+  and collapsible adaptive shortcuts below the content. No extra fonts or embeds.
 - Ten carousel slides with one image, poster or video per slide; mobile arrows,
   swipe gestures, keyboard controls, manual play and pause.
 - RYE and Rotaract, Rotary principles, seven service areas, partners and Twin Club.
@@ -20,6 +23,17 @@ The public root and the original staging page remain separate and unchanged.
 - On-demand Leaflet 1.9.4 with a bundled Natural Earth Poland outline; no external tiles or fabricated coordinates.
 - Komunikaty Rotary: official RSS headlines plus 68 curated forwarded topics in separate tabs.
 - Browser history, per-view scroll, disclosure state, privacy information and footer.
+
+## Local Content Editing
+
+The secretary or a board-designated website administrator must be able to publish
+events, posters and communications without editing code or using Git. Editorial
+rights are separate from hosting administration. `npm run editor:pilot` starts
+the loopback-only service, with a global three-editor cap, per-section grants,
+private drafts and isolated local publication. Static GitHub Pages does not run
+the editorial API. No real person has been pre-authorized and no online accounts
+have been activated. See [the editorial requirements](../../docs/RC_SILESIA_CONTENT_EDITOR_REQUIREMENTS.md)
+and [pilot operating notes](../../docs/RC_SILESIA_EDITOR_PILOT.md).
 
 ## Verification
 
@@ -46,6 +60,15 @@ The package is self-contained and can be served by a static HTTP server.
 The static tests cover routes, local assets, dates, rendering, photo repetition,
 carousel targets, navigation logic and privacy defaults. They are not WCAG
 certification, a physical-phone test or evidence of production readiness.
+
+The layer map can be closed on desktop and mobile using its close button,
+the header toggle or Escape. Desktop content expands into the freed column;
+rendering and resizing preserve the visibility choice during this page session.
+It starts closed on both viewports. Topic navigation closes an open mobile map.
+Club navigation targets the local Navigator sections, not the original staging
+or visiting-card pages. Separate source documents (including the correspondence
+privacy policy) remain explicit external links. Browser flows cover all 45 sections,
+map visibility/focus and repeated geographic-map show/hide on both viewports.
 
 Carousel regression checks cover two complete loops, pointer/touch interaction,
 video completion, explicit pause, keyboard focus and cleanup after navigation.

@@ -35,8 +35,83 @@ else {
         await page.screenshot({ path: path.join(out, name + "-" + id + ".png") });
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), name + " overflow in " + id);
       }
+      const mapToggle = page.locator('.top-actions [data-action="map"]');
+      const layerMap = page.locator('#layerMap');
+      assert.equal(await mapToggle.getAttribute('aria-expanded'), 'false', 'Club content precedes the optional map');
+      assert.equal(await page.locator('.club-identity strong').textContent(), 'RC Silesia');
+      assert.equal(await page.locator('.club-navigation a').count(), 6);
+      for (const link of await page.locator('.club-navigation a').all()) {
+        assert(await link.isVisible());
+        assert((await link.boundingBox()).height >= 44);
+        const nodeId = await link.getAttribute('data-node-id');
+        await link.click();
+        assert.equal(new URL(page.url()).hash, '#' + nodeId);
+        assert.equal(await link.getAttribute('aria-current'), 'page');
+      }
+      await go('home');
+      await mapToggle.click();
+      assert.equal(await mapToggle.getAttribute('aria-expanded'), 'true');
+      const narrowContent = await page.locator('#main').boundingBox();
+      await page.locator('[data-action="close-map"]').click();
+      assert.equal(await mapToggle.getAttribute('aria-expanded'), 'false');
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('#layerMap')).visibility === 'hidden' || getComputedStyle(document.querySelector('#layerMap')).display === 'none');
+      assert(!(await layerMap.isVisible()), 'Layer map must close on every viewport');
+      assert(await mapToggle.evaluate((button) => button === document.activeElement), 'Closing map restores focus');
+      if (name === 'desktop') assert((await page.locator('#main').boundingBox()).width > narrowContent.width + 200, 'Closed map must release its desktop column');
+      await go('rotary-updates');
+      assert(!(await layerMap.isVisible()), 'Render must preserve closed map');
+      await mapToggle.click();
+      assert(await layerMap.isVisible());
+      await page.keyboard.press('Escape');
+      assert.equal(await mapToggle.getAttribute('aria-expanded'), 'false');
+      await mapToggle.click();
+      await mapToggle.click();
+      assert.equal(await mapToggle.getAttribute('aria-expanded'), 'false');
+      if (name === 'desktop') {
+        await page.setViewportSize({ width: 1100, height: 900 });
+        await page.setViewportSize(viewport);
+        assert(!(await layerMap.isVisible()), 'Resize must not reopen a closed map');
+      } else {
+        await mapToggle.click();
+        await page.locator('.club-navigation [data-node-id="rye"]').click();
+        assert.equal(await mapToggle.getAttribute('aria-expanded'), 'false', 'Mobile topic navigation closes map');
+        await mapToggle.click();
+        await page.locator('#layerMap [data-node-id="rotary-updates"].tree-title').click();
+        assert.equal(await mapToggle.getAttribute('aria-expanded'), 'false', 'Mobile tree selection closes map');
+      }
+      await go('home');
+      for (const id of await page.evaluate(() => Array.from(nodeIndex.keys()))) {
+        await go(id);
+        const oldLinks = await page.locator('#contentView a[href]').evaluateAll((links) => links.map((link) => link.href).filter((href) => /^https:\/\/rc-silesia\.github\.io\/WEBSITE\/(?:staging\/(?:index\.html)?|index\.html|mlodziez-(?:wymiana|rotaract)\.html|newsletter-preview\.html)?(?:#|$)/.test(href)));
+        assert.deepEqual(oldLinks, [], `Old website navigation in ${id}`);
+      }
+      await go('about');
+      const frequent = page.locator('#frequentSection');
+      assert.equal(await frequent.evaluate((el) => el.tagName), 'DETAILS');
+      assert(await frequent.evaluate((el) => Boolean(document.querySelector('#contentView').compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)), 'Adaptive shortcuts belong below club content');
+      await frequent.locator('summary').click();
+      assert(await frequent.evaluate((el) => el.open));
+      assert(await frequent.locator('.frequent-link').first().isVisible());
+      await frequent.locator('summary').click();
+      await page.locator('#contentView a[data-node-id="events"]').first().click();
+      assert.equal(await page.locator('#contentView h1').textContent(), 'Wydarzenia i spotkania');
+      assert.equal(new URL(page.url()).origin, new URL(url).origin);
+      await go('home');
       await page.locator("[data-carousel-stage] img").waitFor();
+      const firstMedia = await page.locator('[data-carousel-stage] img').boundingBox();
+      assert(firstMedia.y < viewport.height - 30, 'First club material should be visible without scrolling');
+      const homeContact = page.locator('.home-actions .is-primary');
+      assert.equal(await homeContact.getAttribute('href'), '#contact-meeting');
+      await page.mouse.move(0, 0);
+      assert.equal(await homeContact.evaluate((el) => getComputedStyle(el).backgroundColor), 'rgb(247, 168, 27)');
+      assert.equal(await homeContact.evaluate((el) => getComputedStyle(el).color), 'rgb(13, 43, 95)');
       await screenshot("home");
+      if (name === 'mobile') {
+        await page.setViewportSize({ width: 320, height: 800 });
+        await screenshot('home-narrow');
+        assert((await page.locator('[data-carousel-stage] img').boundingBox()).y < 770, 'Narrow mobile retains a hint of the first poster');
+        await page.setViewportSize(viewport);
+      }
       assert.equal(await page.locator("[data-carousel-count]").textContent(), "1 / 10");
       await page.getByRole("button", { name: "Następny slajd", exact: true }).click();
       assert.equal(await page.locator("[data-carousel-count]").textContent(), "2 / 10");
@@ -97,6 +172,8 @@ else {
       assert((await page.locator(".rotary-update").count()) > 0);
       await screenshot("updates");
       await go("rye");
+      assert.equal(await page.locator('.club-navigation a[aria-current="page"]').textContent(), 'RYE');
+      assert((await page.locator('.media-lead img').first().boundingBox()).y < viewport.height - 30);
       const images = page.locator("#contentView img");
       for (let i = 0; i < await images.count(); i++) {
         await images.nth(i).scrollIntoViewIfNeeded();
@@ -111,7 +188,16 @@ else {
       await page.locator("[data-map-canvas]").scrollIntoViewIfNeeded();
       await page.screenshot({ path: path.join(out, name + "-offline-map.png") });
       await page.locator("[data-hide-map]").click();
+      assert(!(await page.locator('[data-map-canvas]').isVisible()), 'Planting map must hide');
+      await page.locator('[data-load-map]').click();
+      await page.locator('.leaflet-overlay-pane svg path').waitFor();
+      await page.locator('[data-hide-map]').click();
+      assert(!(await page.locator('[data-map-canvas]').isVisible()), 'Planting map must hide after reopening');
       await go("rotary-for-planet");
+      assert.equal(await page.locator('#contentView').getAttribute('data-theme'), 'planet');
+      assert.equal(await page.locator('.club-navigation a[aria-current="page"]').textContent(), 'PLANET');
+      assert((await page.locator('.media-lead img').first().boundingBox()).y < viewport.height - 30, 'Planet photograph should precede documentation');
+      await screenshot('planet');
       const video = page.locator("video");
       await video.scrollIntoViewIfNeeded();
       await video.evaluate((element) => element.load());
@@ -148,7 +234,7 @@ else {
       assert.deepEqual(errors, []);
       assert.deepEqual(foreign, []);
       assert.deepEqual(await page.evaluate(() => window.__csp), []);
-      report.results.push({ viewport: name, status: "PASS", checks: ["carousel arrows", ...(name === "mobile" ? ["touch swipe"] : []),
+      report.results.push({ viewport: name, status: "PASS", checks: ["club identity and six topic links", "club media visible in first viewport", "gold primary contact action", "collapsed adaptive shortcuts below content", "green Planet identity and early photographs", "layer map close/toggle/Escape and focus", "closed map survives render and resize", "all sections stay in new UI", "carousel arrows", ...(name === "mobile" ? ["touch swipe"] : []),
         "meeting inquiry stays on site", "webmail choices (links inspected, not opened)", "email copy (clipboard stub)",
         "cached RI headlines", "source tabs and keyboard navigation", "68 communications and filters", "RYE images", "nonblank offline map", "video metadata", "newsletter download", "documents", "local form privacy", "zero foreign requests", "zero CSP violations"], video: metadata });
       await context.close();

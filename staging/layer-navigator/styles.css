@@ -170,13 +170,16 @@ a:focus-visible {
   background: #fbfdff;
 }
 
-/* Panel (ustawienia) jest szufladą także na desktopie: nie zajmuje stale kolumny,
-   więc treść ma dwie kolumny zamiast trzech. Mapa Warstw zostaje stałym paskiem. */
+/* A closed desktop map releases its grid column to the page content. */
 .workspace {
   display: grid;
   grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
   gap: 18px;
   padding: 18px clamp(14px, 3vw, 28px) 28px;
+}
+
+.workspace.map-collapsed {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .layer-map,
@@ -1071,7 +1074,7 @@ a:focus-visible {
 }
 
 @media (min-width: 1121px) {
-  .close-button[data-action="close-map"] {
+  .layer-map:not(.is-open) {
     display: none;
   }
 }

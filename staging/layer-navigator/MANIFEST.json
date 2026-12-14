@@ -10,8 +10,8 @@
   "files": [
     {
       "path": "app.js",
-      "bytes": 133832,
-      "sha256": "2c9ed9ef2a9e5e32b94224dc56c1022a2b3caee1d30f91854bffd637a6499d99"
+      "bytes": 135123,
+      "sha256": "60d2bfc864981cc20086da42515b877b8ab407e399d19073bece82ec067ee919"
     },
     {
       "path": "assets/data/rotary-ri-news.json",
@@ -145,8 +145,8 @@
     },
     {
       "path": "checks.cjs",
-      "bytes": 14512,
-      "sha256": "c516bb548a133ca8ac97913daa8826b8b2be3033b3204203af285f65996656ba"
+      "bytes": 16376,
+      "sha256": "4a25bf2786961fae28c6f26a57a89afd9379a56fce24b270a5727a613c3bbabc"
     },
     {
       "path": "checks/carousel-playback.mjs",
@@ -155,8 +155,8 @@
     },
     {
       "path": "checks/full-ui-flows.mjs",
-      "bytes": 10732,
-      "sha256": "7ef2b859b3ed88ea5be6443d31c0b5442fbaefb010b16c08a34f108cf027b7a1"
+      "bytes": 17224,
+      "sha256": "40b5d699960e19aa2c0d7eaa295d47bae29d01faf52a064d29054843dcd08302"
     },
     {
       "path": "checks/lib/harness.mjs",
@@ -165,8 +165,8 @@
     },
     {
       "path": "checks/lib/security-checks.mjs",
-      "bytes": 20017,
-      "sha256": "9567ab6d3ed9d6d7b354514ca8de6d78d4822b659dbee36a8d73717262aad23b"
+      "bytes": 20452,
+      "sha256": "b9fcfde0b09eff3614b6728281eacc8bc1a8156361c9712d641f52e22bf89bb0"
     },
     {
       "path": "checks/security.mjs",
@@ -175,13 +175,38 @@
     },
     {
       "path": "club-content.js",
-      "bytes": 17859,
-      "sha256": "bd279ac95c9d5b4d181e4ec05df62e14d6e8d36e7e17f44779536feba83c6af4"
+      "bytes": 18098,
+      "sha256": "20d3c7efc470aad6cdb807e40a0fb43157d447724a47158a98c033caee2e0e17"
     },
     {
       "path": "club.css",
-      "bytes": 6781,
-      "sha256": "37c24cb1495ff034e63adc66d14569271d81a12b6ed7b9dcacf564fd8feb8a34"
+      "bytes": 10291,
+      "sha256": "08c95d6e25715cdebc702d641278cdc17b20b38d5bdd2f87272585bfc9c73dd2"
+    },
+    {
+      "path": "editor.css",
+      "bytes": 2768,
+      "sha256": "1fa154fa441c93fcaae4b3b473528dcc60a7bdc5275c0bb02fa6a018e51351ff"
+    },
+    {
+      "path": "editor.html",
+      "bytes": 4608,
+      "sha256": "f321cfb1bf5a1a44f6141f1b320fc7d5c2e9553c2a98db4ba2b9779d95190cb0"
+    },
+    {
+      "path": "editor.js",
+      "bytes": 13378,
+      "sha256": "4251536deff534e64d4a3bb501ad590b789542c8beb2638e07d877ff7fa7eb16"
+    },
+    {
+      "path": "editorial-data.js",
+      "bytes": 63,
+      "sha256": "4f3118139de968cda99ac1a37415bc798b10e44f4418ccfab05170dcb582f63a"
+    },
+    {
+      "path": "editorial.js",
+      "bytes": 2584,
+      "sha256": "48e2e3f846ff797fd3c04cf57d0b61f36f1e2baf95bbc05f5fc1c25186d6bd8f"
     },
     {
       "path": "experience.js",
@@ -195,13 +220,13 @@
     },
     {
       "path": "index.html",
-      "bytes": 12862,
-      "sha256": "803d8abc01553e18202aad9e62ae6a66610fe1da94dbf990a095b38976e18955"
+      "bytes": 13851,
+      "sha256": "b07286c8fe0fab5b0d7d176bc0f311cdd284328afacc56c74cef794473610833"
     },
     {
       "path": "interactive.css",
-      "bytes": 8538,
-      "sha256": "a1727d20dcdc4d8620fd659b1b9b670b3c1370e3f5436f161a5e2ec86c4dc99d"
+      "bytes": 8713,
+      "sha256": "34208069d3389baafebd0a6eb66fc13eee33c6dabd2b5ca3191edc796fd03cd8"
     },
     {
       "path": "interactive.js",
@@ -220,13 +245,13 @@
     },
     {
       "path": "newsletter.html",
-      "bytes": 40630,
-      "sha256": "e43b43ddb0850bc32d52424a9d75754f4916b50d1699a205c121dc347b01451a"
+      "bytes": 40612,
+      "sha256": "a6175731d48918a6c6678bb80fc979d30f4694a3030c849b62596f236b7e204d"
     },
     {
       "path": "organization.js",
-      "bytes": 21205,
-      "sha256": "2e50a1d8aa8009bb54c001a8081740f8a9814e8b6cb1fdb0ce0fead8e091f9f1"
+      "bytes": 21818,
+      "sha256": "6e747fa6bb4d70bb5fae9e1706ea207b646522a07b5891295e811b1390448d13"
     },
     {
       "path": "planting-data.js",
@@ -245,8 +270,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4343,
-      "sha256": "900832dc5a0877d97d002d6725a031e7175c7bc19eaaebeef4c5d553bc7616be"
+      "bytes": 5924,
+      "sha256": "db33c547c1155a09043f7ce76142e001b4c6e9972b5bf445a5320c8af3b6128c"
     },
     {
       "path": "release.js",
@@ -280,13 +305,13 @@
     },
     {
       "path": "styles.css",
-      "bytes": 21058,
-      "sha256": "c4c3aa6544cdee6edd6181631ebbb119d4d0deb73e0ee57170613b235847538f"
+      "bytes": 21014,
+      "sha256": "dc2ebc10b8ab01ef47c56c90564becb0047bcc2956b51ff952029ec3768559e9"
     },
     {
       "path": "tests/load-app.mjs",
-      "bytes": 1178,
-      "sha256": "1311777e5ebbdaee3818431540bcc78efc6a2b8e55e5bc7c36df77d31a4f5bb0"
+      "bytes": 1215,
+      "sha256": "560387c65f43abd3d7352e402acc6b25fda9ae4c2c59f74f4e147d66218300ca"
     },
     {
       "path": "tests/security-gate.test.mjs",

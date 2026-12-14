@@ -5,24 +5,24 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RC Silesia | Mapa klubu</title>
+    <title>RC Silesia | Rotary Klub Silesia</title>
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <meta name="rcs:status" content="STAGING_PREVIEW / NOT_PRODUCTION_READY" />
     <meta name="description" content="Roboczy Navigator Rotary Club Silesia: programy Rotary, wymiana młodzieży, wydarzenia, galeria, dokumenty i kontakt." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
-    <meta property="og:title" content="RC Silesia | Mapa klubu" />
+    <meta property="og:title" content="RC Silesia | Rotary Klub Silesia" />
     <meta property="og:description" content="Programy, wydarzenia, wymiana młodzieży i materiały Rotary Klub Silesia. Lokalna wersja robocza." />
     <meta property="og:image" content="./assets/img/rotary-rc-silesia-logo.png" />
     <meta property="og:image:alt" content="Rotary Klub Silesia" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="RC Silesia | Mapa klubu" />
+    <meta name="twitter:title" content="RC Silesia | Rotary Klub Silesia" />
     <meta name="twitter:description" content="Programy, wydarzenia i materiały Rotary Klub Silesia. Wersja robocza." />
     <meta name="twitter:image" content="./assets/img/rotary-rc-silesia-logo.png" />
     <link rel="icon" href="./assets/img/rotary-rc-silesia-logo.png" />
-    <link rel="stylesheet" href="./styles.css?v=c4c3aa6544cd" />
-    <link rel="stylesheet" href="./club.css?v=37c24cb1495f" />
-    <link rel="stylesheet" href="./interactive.css?v=a1727d20dcdc" />
+    <link rel="stylesheet" href="./styles.css?v=dc2ebc10b8ab" />
+    <link rel="stylesheet" href="./club.css?v=08c95d6e2571" />
+    <link rel="stylesheet" href="./interactive.css?v=34208069d338" />
   </head>
   <body>
     <noscript><section class="script-fallback"><h1>Rotary Klub Silesia</h1><p>Skrypty są wyłączone.</p><nav aria-label="Materiały bez skryptów"><a href="https://rc-silesia.github.io/WEBSITE/staging/index.html">Pełna strona źródłowa RC Silesia</a><a href="./newsletter.html">Newsletter</a><a href="./assets/docs/RC_Silesia_Statut_Final.docx" download>Statut DOCX</a><a href="./assets/docs/Porozumienie_ramowe_RC_Silesia_SOB_D1-D14_ze_statutami_i_analiza.pdf" download>Porozumienie ramowe PDF</a><a href="mailto:silesia@rotary.org.pl">silesia@rotary.org.pl</a></nav></section></noscript>
@@ -32,17 +32,17 @@
       <header class="app-header">
         <a class="brand-lockup" href="#home" data-action="navigate" data-node-id="home" aria-label="RC Silesia - strona główna">
           <img class="club-logo" src="./assets/img/rotary-rc-silesia-logo.png" width="480" height="248" alt="Rotary Klub Silesia, Dystrykt 2231" />
-          <span class="brand-product">Layer Navigator</span>
+          <span class="club-identity"><strong>RC Silesia</strong><span>Górny Śląsk · Dystrykt 2231</span></span>
         </a>
 
-        <nav class="top-actions" aria-label="Nawigacja główna">
-          <button class="icon-button" type="button" data-action="back" title="Wróć">
+        <nav class="top-actions" aria-label="Narzędzia nawigacji">
+          <button class="icon-button" type="button" data-action="back" title="Wróć" aria-label="Wróć">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M15 18l-6-6 6-6" />
             </svg>
             <span>Wróć</span>
           </button>
-          <button class="icon-button" type="button" data-action="home" title="Home">
+          <button class="icon-button" type="button" data-action="home" title="Strona główna" aria-label="Strona główna">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 11l8-7 8 7" />
               <path d="M6 10v10h12V10" />
@@ -50,14 +50,14 @@
             </svg>
             <span>Home</span>
           </button>
-          <button class="icon-button" type="button" data-action="higher" title="Wyżej">
+          <button class="icon-button" type="button" data-action="higher" title="Wyżej" aria-label="Wyżej">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 19V5" />
               <path d="M6 11l6-6 6 6" />
             </svg>
             <span>Wyżej</span>
           </button>
-          <button class="icon-button" type="button" data-action="map" title="Mapa Warstw" aria-controls="layerMap" aria-expanded="false">
+          <button class="icon-button" type="button" data-action="map" title="Mapa Warstw" aria-label="Mapa Warstw" aria-controls="layerMap" aria-expanded="false">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2V6z" />
               <path d="M9 4v14" />
@@ -65,7 +65,7 @@
             </svg>
             <span>Mapa</span>
           </button>
-          <button class="icon-button" type="button" data-action="panel" title="Panel" aria-controls="controlPanel" aria-expanded="false">
+          <button class="icon-button" type="button" data-action="panel" title="Panel" aria-label="Panel" aria-controls="controlPanel" aria-expanded="false">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 5h16" />
               <path d="M4 12h16" />
@@ -73,6 +73,14 @@
             </svg>
             <span>Panel</span>
           </button>
+        </nav>
+        <nav class="club-navigation" aria-label="Nawigacja główna">
+          <a href="#about" data-action="navigate" data-node-id="about">Klub</a>
+          <a href="#events" data-action="navigate" data-node-id="events">Wydarzenia</a>
+          <a href="#rotary-for-planet" data-action="navigate" data-node-id="rotary-for-planet">PLANET</a>
+          <a href="#rye" data-action="navigate" data-node-id="rye">RYE</a>
+          <a href="#gallery" data-action="navigate" data-node-id="gallery">Galeria</a>
+          <a href="#contact" data-action="navigate" data-node-id="contact">Kontakt</a>
         </nav>
       </header>
 
@@ -93,9 +101,9 @@
 
         <main id="main" class="main-surface" tabindex="-1">
           <nav id="breadcrumb" class="breadcrumb" aria-label="Ścieżka"></nav>
-          <section id="frequentSection" class="frequent-section" aria-label="Często używane"></section>
           <section id="contentView" class="content-view"></section>
-          <p class="release-note" data-release-note>Wersja robocza rozszerzona · <code>2026-12-12</code></p>
+          <details id="frequentSection" class="frequent-section" aria-label="Często używane"></details>
+          <p class="release-note" data-release-note>Wersja robocza rozszerzona · <code>2026-12-14</code></p>
           <aside class="privacy-notice" id="privacyNotice" aria-label="Informacja o prywatności" hidden>
             <p>Treści serwisów zewnętrznych wczytują się dopiero po kliknięciu. Dane układu są przechowywane lokalnie w tej przeglądarce.</p>
             <div class="node-actions"><a href="#privacy" data-action="navigate" data-node-id="privacy">Prywatność strony</a><button type="button" class="plain-button" data-acknowledge-privacy>Rozumiem</button></div>
@@ -110,6 +118,7 @@
               <a href="#contact" data-action="navigate" data-node-id="contact">Kontakt</a>
               <a href="#newsletter" data-action="navigate" data-node-id="newsletter">Newsletter</a>
               <a href="#rotary-updates" data-action="navigate" data-node-id="rotary-updates">Komunikaty Rotary</a>
+              <a href="./editor.html">Redakcja</a>
             </nav>
             <a href="mailto:silesia@rotary.org.pl">silesia@rotary.org.pl</a>
           </footer>
@@ -204,7 +213,7 @@
     <script src="./security.js?v=2a0b9cff4513"></script>
     <script src="./release.js?v=7505c65db207"></script>
     <script src="./materials.js?v=223e7db08613"></script>
-    <script src="./club-content.js?v=bd279ac95c9d"></script>
+    <script src="./club-content.js?v=20d3c7efc470"></script>
     <button class="back-to-top" type="button" title="Wróć na górę" aria-label="Wróć na górę" hidden>↑</button>
     <script src="./navigation.js?v=b86e871e0e72"></script>
     <script src="./experience.js?v=dd33e6a0f3a7"></script>
@@ -213,10 +222,12 @@
     <script src="./planting-map.js?v=d8f887c62796"></script>
     <script src="./feature-data.js?v=8a0cffc3125d"></script>
     <script src="./interactive.js?v=65424eb545e4"></script>
-    <script src="./organization.js?v=2e50a1d8aa80"></script>
+    <script src="./organization.js?v=6e747fa6bb4d"></script>
     <script src="./rotary-ri-news-data.js?v=fd998b0ac22a"></script>
     <script src="./rotary-updates-data.js?v=2849417acbe1"></script>
     <script src="./rotary-updates.js?v=c28c9ae61e4c"></script>
-    <script src="./app.js?v=2c9ed9ef2a9e"></script>
+    <script src="./editorial-data.js?v=4f3118139de9"></script>
+    <script src="./editorial.js?v=48e2e3f846ff"></script>
+    <script src="./app.js?v=60d2bfc86498"></script>
   </body>
 </html>

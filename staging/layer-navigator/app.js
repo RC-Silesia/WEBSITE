@@ -1429,6 +1429,7 @@ window.RCS_CLUB.extend(layerNodes);
 window.RCS_INTERACTIVE?.extend(layerNodes);
 window.RCS_ORGANIZATION?.extend(layerNodes);
 window.RCS_UPDATES?.extend(layerNodes);
+window.RCS_EDITORIAL?.extend(layerNodes);
 
 // Konfiguracja wydania. W repozytorium jej nie ma (wersja deweloperska); paczka pilotażowa
 // dokłada release.js, który ustawia window.RCS_RELEASE przed tym skryptem
@@ -1544,6 +1545,7 @@ document.addEventListener("DOMContentLoaded", () => {
   bindElements();
   bindActions();
   trackHeaderHeight();
+  elements.layerMap.classList.remove("is-open");
   window.addEventListener("resize", syncResponsivePanels);
   window.RCS_NAV?.initialize();
   const initialNode = window.RCS_CLUB.resolveNodeId(location.hash.slice(1));
@@ -1609,7 +1611,7 @@ function bindActions() {
       navigateTo(nodeId, target.dataset.source || "layer-map");
       // Na telefonie Mapa jest szufladą: po wyborze strony zamyka się i odsłania tę stronę
       // (zmierzone 2026-12-11: szuflada zostawała otwarta i zasłaniała wybraną stronę).
-      if (pickedInMap && isMapDrawer() && elements.layerMap.classList.contains("is-open")) {
+      if ((pickedInMap || target.closest(".club-navigation")) && isMapDrawer() && elements.layerMap.classList.contains("is-open")) {
         toggleMap(false);
         document.getElementById("main")?.focus({ preventScroll: true });
       }
@@ -1731,6 +1733,8 @@ function renderContentView() {
   window.RCS_MAP?.dispose();
   window.RCS_INTERACTIVE?.beforeRender(elements.contentView);
   const node = getActiveNode();
+  elements.contentView.dataset.nodeId = node.id;
+  elements.contentView.dataset.theme = getNodePath(node.id).some((item) => item.id === "rotary-for-planet") ? "planet" : "club";
   const children = getVisibleChildren(node);
   const suggestions = getCurrentSuggestions();
   const suggestionHtml = renderEducationalSuggestions(suggestions);
@@ -1742,7 +1746,8 @@ function renderContentView() {
       ? window.RCS_ORGANIZATION.render(node.id, escapeHtml, window.RCS_CLUB.render(node.id, state, escapeHtml))
       : window.RCS_CLUB.render(node.id, state, escapeHtml))
     : window.RCS_CLUB.render(node.id, state, escapeHtml);
-  const clubMaterialHtml = window.RCS_UPDATES.render(node.id, escapeHtml, featureHtml);
+  const clubMaterialHtml = window.RCS_EDITORIAL?.render(node.id, escapeHtml, window.RCS_UPDATES.render(node.id, escapeHtml, featureHtml)) ?? window.RCS_UPDATES.render(node.id, escapeHtml, featureHtml);
+  const mediaLeadHtml = (window.RCS_EDITORIAL?.lead(node.id, escapeHtml) || '') + window.RCS_CLUB.renderLead(node.id, escapeHtml);
   const childHtml =
     children.length > 0
       ? `
@@ -1766,15 +1771,19 @@ function renderContentView() {
   elements.contentView.innerHTML = `
     <article class="content-card">
       <div class="content-visual">
+        ${node.id === "home" ? '<span class="section-kicker">Rotary Klub Silesia</span>' : node.id === "rotary-for-planet" ? '<span class="section-kicker">Działamy dla środowiska</span>' : ""}
         <h1>${escapeHtml(node.label)}</h1>
         <p>${escapeHtml(node.summary)}</p>
       </div>
       <div class="content-body">
-        <p>${escapeHtml(node.body)}</p>
+        ${mediaLeadHtml}
+        ${node.id === "home" ? "" : `<p>${escapeHtml(node.body)}</p>`}
+        ${node.id === "home" ? '<div class="node-actions home-actions"><a class="node-action-link is-primary" href="#contact-meeting" data-action="navigate" data-node-id="contact-meeting">Zapytaj o spotkanie</a><a class="node-action-link" href="#rotary-for-planet" data-action="navigate" data-node-id="rotary-for-planet">Poznaj ROTARY for PLANET</a></div>' : ""}
         ${node.id === "contact" || node.id === "support" ? clubMaterialHtml : ""}
         ${renderNodePoints(node)}
         ${actionHtml}
         ${node.id === "contact" || node.id === "support" ? "" : clubMaterialHtml}
+        ${node.id === "home" ? `<p>${escapeHtml(node.body)}</p>` : ""}
         ${children.length ? childHtml : ""}
         ${sourceEvidenceHtml || workflowActionsHtml ? `<details class="feature-disclosure knowledge-tools"><summary>Zaplecze wiedzy ngOs</summary>${sourceEvidenceHtml}${workflowActionsHtml}</details>` : ""}
         ${suggestionHtml}
@@ -1826,7 +1835,7 @@ function renderNodeActions(node) {
       ${node.actions
         .map(
           (action) => `
-            <a class="node-action-link" href="${escapeHtml(window.RCS_SECURITY.href(action.nodeId ? `#${action.nodeId}` : action.href) || "#")}" ${action.nodeId ? `data-action="navigate" data-node-id="${escapeHtml(action.nodeId)}"` : ""} ${action.download ? "download" : ""}>
+            <a class="node-action-link${action.primary ? " is-primary" : ""}" href="${escapeHtml(window.RCS_SECURITY.href(action.nodeId ? `#${action.nodeId}` : action.href) || "#")}" ${action.nodeId ? `data-action="navigate" data-node-id="${escapeHtml(action.nodeId)}"` : ""} ${action.download ? "download" : ""}>
               ${escapeHtml(action.label)}
             </a>
           `
@@ -2230,6 +2239,10 @@ function buildRuntimeProofItems(node, template, sources, mode) {
 
 function renderBreadcrumb() {
   const path = getNodePath(state.activeNodeId);
+  document.querySelectorAll('.club-navigation [data-node-id]').forEach((link) => {
+    if (path.some((node) => node.id === link.dataset.nodeId)) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
   document.querySelector('.top-actions [data-action="back"]').disabled = window.RCS_NAV ? state.navigationDepth <= 0 : state.history.length <= 1;
   document.querySelector('.top-actions [data-action="higher"]').disabled = !parentIndex.has(state.activeNodeId);
   elements.breadcrumb.innerHTML = path
@@ -2258,10 +2271,7 @@ function renderFrequentSection() {
 
   elements.frequentSection.classList.add("is-visible");
   elements.frequentSection.innerHTML = `
-    <div class="frequent-heading">
-      <h2>Często używane</h2>
-      <p>Na podstawie Twojego użycia w tej przeglądarce.</p>
-    </div>
+    <summary>Często używane</summary>
     <ul class="frequent-list">
       ${frequent
         .map((node) => {
@@ -2889,13 +2899,8 @@ function trackHeaderHeight() {
   }
 }
 
-// Na desktopie Mapa Warstw jest stałym paskiem, więc stan szuflady mapy jest zbędny.
-// Panel jest szufladą na każdej szerokości: render() nie może go zamykać, bo
-// przełączniki w samym Panelu wywołują render().
+// Rendering and breakpoint changes preserve the user's map visibility choice.
 function syncResponsivePanels() {
-  if (window.matchMedia("(min-width: 1121px)").matches) {
-    elements.layerMap.classList.remove("is-open");
-  }
   syncMapButton();
 }
 
@@ -2970,16 +2975,17 @@ function goHigher() {
   trackUxEvent({ eventType: "higher_used", nodeId: parentId, sourceContext: "breadcrumb" });
 }
 
-// Mapa jest szufladą tylko poniżej 1121 px; na szerszym ekranie stoi stale obok treści.
+// On desktop the open map shares the grid; on mobile it overlays the content.
 function isMapDrawer() {
   return !window.matchMedia("(min-width: 1121px)").matches;
 }
 
-// Przycisk Mapa mówi czytnikowi, czy Mapa jest widoczna: na komputerze zawsze, na telefonie po otwarciu.
 function syncMapButton() {
   const mapButton = document.querySelector('.top-actions [data-action="map"]');
-  const visible = !isMapDrawer() || elements.layerMap.classList.contains("is-open");
+  const visible = elements.layerMap.classList.contains("is-open");
   mapButton?.setAttribute("aria-expanded", String(visible));
+  elements.layerMap.inert = !visible;
+  elements.layerMap.closest(".workspace")?.classList.toggle("map-collapsed", !visible);
 }
 
 function toggleMap(force) {
@@ -2989,6 +2995,9 @@ function toggleMap(force) {
   if (next && isMapDrawer() && elements.controlPanel.classList.contains("is-open")) togglePanel(false);
   elements.layerMap.classList.toggle("is-open", next);
   syncMapButton();
+  if (!next && elements.layerMap.contains(document.activeElement)) {
+    document.querySelector('.top-actions [data-action="map"]')?.focus();
+  }
   if (next !== wasOpen) trackUxEvent({ eventType: next ? "map_open" : "map_close", sourceContext: "layer-map" });
 }
 

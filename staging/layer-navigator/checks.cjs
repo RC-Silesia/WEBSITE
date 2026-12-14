@@ -14,11 +14,11 @@ const context = vm.createContext({
   URL,
   Intl
 });
-for (const name of ['security.js', 'rotary-ri-news-data.js', 'rotary-updates-data.js', 'materials.js', 'club-content.js', 'feature-data.js', 'planting-data.js', 'planting-map.js', 'navigation.js', 'experience.js', 'interactive.js', 'organization.js', 'rotary-updates.js', 'release.js', 'app.js']) {
+for (const name of ['security.js', 'rotary-ri-news-data.js', 'rotary-updates-data.js', 'materials.js', 'club-content.js', 'feature-data.js', 'planting-data.js', 'planting-map.js', 'navigation.js', 'experience.js', 'interactive.js', 'organization.js', 'rotary-updates.js', 'editorial-data.js', 'editorial.js', 'release.js', 'app.js']) {
   new vm.Script(fs.readFileSync(path.join(root, name), 'utf8'), { filename: name }).runInContext(context);
 }
 const evaluate = (code) => vm.runInContext(code, context);
-const renderFeature = (id) => evaluate(`window.RCS_UPDATES.render(${JSON.stringify(id)}, escapeHtml, window.RCS_INTERACTIVE.render(${JSON.stringify(id)}, state, escapeHtml, window.RCS_ORGANIZATION.render(${JSON.stringify(id)}, escapeHtml, window.RCS_CLUB.render(${JSON.stringify(id)}, state, escapeHtml))))`);
+const renderFeature = (id) => evaluate(`window.RCS_CLUB.renderLead(${JSON.stringify(id)}, escapeHtml) + window.RCS_UPDATES.render(${JSON.stringify(id)}, escapeHtml, window.RCS_INTERACTIVE.render(${JSON.stringify(id)}, state, escapeHtml, window.RCS_ORGANIZATION.render(${JSON.stringify(id)}, escapeHtml, window.RCS_CLUB.render(${JSON.stringify(id)}, state, escapeHtml))))`);
 const nodes = evaluate('Array.from(nodeIndex.values())');
 for (const id of ['rye', 'rotaract', 'rotary', 'gallery', 'events', 'support', 'newsletter', 'international']) {
   assert(nodes.some((n) => n.id === id), `Missing section: ${id}`);
@@ -28,6 +28,7 @@ const rootLinks = nodes.flatMap((n) => n.actions || []).filter((a) => /^https:\/
 assert.equal(rootLinks.length, 0, 'No links to the simplified card');
 for (const n of nodes) for (const action of n.actions || []) {
   if (action.nodeId) assert(nodes.some((target) => target.id === action.nodeId), `Invalid node link: ${action.nodeId}`);
+  assert(!/^https:\/\/rc-silesia\.github\.io\/WEBSITE\/(?:staging\/(?:index\.html)?|index\.html|mlodziez-(?:wymiana|rotaract)\.html|newsletter-preview\.html)?(?:#|$)/.test(action.href || ''), `Old UI action in ${n.id}`);
 }
 assert.equal(evaluate('window.RCS_CLUB.eventStatus("2026-06-25", new Date("2026-06-24T12:00:00Z"))'), 'upcoming');
 assert.equal(evaluate('window.RCS_CLUB.eventStatus("2026-06-25", new Date("2026-06-25T12:00:00Z"))'), 'current');
@@ -127,7 +128,16 @@ const sourceRoutes = {
 for (const [source, target] of Object.entries(sourceRoutes)) {
   assert.equal(context.window.RCS_CLUB.resolveNodeId(source), target, `Source alias ${source}`);
   assert(nodes.some((n) => n.id === target), `Missing route ${target}`);
+  for (const entry of ['', 'index.html', 'staging/', 'staging/index.html']) {
+    assert.equal(context.window.RCS_ORGANIZATION.sourceHref(`https://rc-silesia.github.io/WEBSITE/${entry}#${source}`), `#${target}`);
+  }
 }
+assert.equal(context.window.RCS_ORGANIZATION.sourceHref('https://rc-silesia.github.io/WEBSITE/mlodziez-wymiana.html'), '#rye');
+assert.equal(context.window.RCS_ORGANIZATION.sourceHref('https://rc-silesia.github.io/WEBSITE/mlodziez-rotaract.html'), '#rotaract');
+assert.equal(context.window.RCS_ORGANIZATION.sourceHref('https://rc-silesia.github.io/WEBSITE/newsletter-preview.html'), '#newsletter');
+assert.equal(context.window.RCS_ORGANIZATION.sourceHref('https://example.test/WEBSITE/index.html#planet'), 'https://example.test/WEBSITE/index.html#planet', 'Do not hijack unrelated sites');
+assert.equal(context.window.RCS_ORGANIZATION.sourceHref('https://rc-silesia.github.io/WEBSITE/privacy.html'), 'https://rc-silesia.github.io/WEBSITE/privacy.html', 'Keep the actual correspondence policy document');
+assert(!context.window.RCS_CLUB.newsletterDocument(evaluate('escapeHtml')).includes('staging/index.html'));
 assert.equal((renderFeature('projects').match(/data-area-tab=/g) || []).length, 7);
 assert.equal(context.window.RCS_INTERACTIVE.safeSlides().length, 10);
 assert.equal(context.window.RCS_INTERACTIVE.safeSlides()[0].id, 'service-handover-poster');
@@ -153,6 +163,13 @@ assert(index.includes('content="noindex,nofollow,noarchive"'));
 assert(index.includes('Content-Security-Policy'));
 assert(!index.includes('application/ld+json'));
 assert(index.includes('property="og:image"'));
+assert(!index.includes('class="brand-product">Layer Navigator'));
+assert(index.includes('class="club-navigation"'));
+assert(index.indexOf('id="contentView"') < index.indexOf('id="frequentSection"'));
+assert(index.includes('<details id="frequentSection"'));
+for (const id of ['rye', 'rotary-for-planet']) {
+  assert(context.window.RCS_CLUB.renderLead(id, evaluate('escapeHtml')).includes('class="media-lead"'));
+}
 assert(fs.readFileSync(path.join(root, 'robots.txt'), 'utf8').includes('Disallow: /'));
 const navigationStorage = new Map();
 const locationMock = { pathname: '/index.html', hash: '#home' };

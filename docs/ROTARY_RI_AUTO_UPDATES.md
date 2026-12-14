@@ -75,6 +75,8 @@ observations; local PASS does not establish that the schedule has been activated
 The local npm audit on 2026-12-13 reported one high-severity finding for the
 pre-existing sharp 0.33.x image-processing tool. RSS synchronization does not
 import sharp or process images; install scripts are disabled in this workflow.
-The advertised fix crosses a version boundary to sharp 0.35.6 and was not applied
-as an unrelated breaking upgrade. Automated gates are not a clean dependency audit
-or a general security certificate.
+It was not changed in the RSS release. The editorial pilot subsequently required
+image normalization and upgraded sharp to pinned 0.35.6 on 2026-12-14. The local
+npm audit then reported zero findings; image upload/conversion is tested in the
+editorial suite. This closes that dependency finding for the tested lockfile,
+not a general security certification or assurance about future advisories.

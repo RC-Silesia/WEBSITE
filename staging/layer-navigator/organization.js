@@ -39,6 +39,16 @@
     const privacy = find("privacy-policy");
     privacy.actions.push({ label: "Prywatność lokalnego Navigatora", nodeId: "privacy" });
     find("newsletter").actions.push({ label: "Kanały i media RC Silesia", nodeId: "media" });
+    const visit = (list) => {
+      for (const item of list) {
+        item.actions = (item.actions || []).map((action) => {
+          const href = action.href && sourceHref(action.href);
+          return href?.startsWith('#') ? { ...action, href: undefined, nodeId: href.slice(1) } : action;
+        }).filter((action) => action.nodeId !== item.id);
+        visit(item.children || []);
+      }
+    };
+    visit(nodes);
   }
 
   function navigate(label, node, e, topic) {
@@ -48,10 +58,13 @@
     const cleaned = safe.href(href);
     if (!cleaned) return "";
     const url = new URL(cleaned, "https://rc-silesia.github.io/WEBSITE/staging/index.html");
-    if (url.pathname === "/WEBSITE/" || url.pathname === "/WEBSITE/index.html") return "#home";
-    if (url.pathname.endsWith("/privacy.html")) return "#privacy";
-    if (url.hash && url.origin === "https://rc-silesia.github.io" && url.pathname.endsWith("/staging/index.html")) return `#${window.RCS_CLUB.resolveNodeId(url.hash.slice(1))}`;
-    if (url.pathname.includes("/assets/docs/")) return materials.documents.find((item) => url.pathname.endsWith(item.href.split("/").pop()))?.href || url.href;
+    if (url.origin === "https://rc-silesia.github.io" && url.pathname.startsWith('/WEBSITE/')) {
+      if (['/WEBSITE/', '/WEBSITE/index.html', '/WEBSITE/staging/', '/WEBSITE/staging/index.html'].includes(url.pathname)) return `#${window.RCS_CLUB.resolveNodeId(url.hash.slice(1))}`;
+      const pages = { 'mlodziez-wymiana.html': 'rye', 'mlodziez-rotaract.html': 'rotaract', 'newsletter-preview.html': 'newsletter' };
+      const page = url.pathname.slice('/WEBSITE/'.length);
+      if (pages[page]) return `#${pages[page]}`;
+      if (url.pathname.includes("/assets/docs/")) return materials.documents.find((item) => url.pathname.endsWith(item.href.split("/").pop()))?.href || url.href;
+    }
     return safe.https(url.href);
   }
   function blocks(card, e) {
