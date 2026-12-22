@@ -3,13 +3,19 @@
   "sourceUrl": "https://www.rotary.org/rss.xml",
   "publisher": "Rotary International",
   "language": "en",
-  "fetchedAt": "2026-12-22T12:49:20.706Z",
-  "lastAttemptAt": "2026-12-22T12:49:20.706Z",
+  "fetchedAt": "2026-12-22T22:09:32.802Z",
+  "lastAttemptAt": "2026-12-22T22:09:32.802Z",
   "status": "ok",
   "errorCode": null,
-  "feedSha256": "d359fc25523ec3117ebdef6664c761a866caceeabef385807fc1176a138a5c3a",
-  "contentSha256": "e0e5fd5f034a24354122c61bbffbb698b1e629891e7c90c1641c60064367fd10",
+  "feedSha256": "45719e77774429f5422072437cd7d3e4d9776c5d3f751ef662df48144bd380ba",
+  "contentSha256": "4ae80cdcda4da901b11f0e2a6797ecf7d2f8f042909fbad2e3c6508f7fd6d1f6",
   "entries": [
+    {
+      "id": "ri-4e9b1ae4ab76211c",
+      "title": "Santa Claus, a Rotarian? Believe it!",
+      "publishedAt": "2026-12-22T11:09:00.000Z",
+      "url": "https://www.rotary.org/en/articles/2026/12/santa-claus-a-rotarian-believe-it"
+    },
     {
       "id": "ri-dc43d52e4fc9d052",
       "title": "The prediction model",
@@ -75,12 +81,6 @@
       "title": "Museum worthy",
       "publishedAt": "2026-11-11T09:49:00.000Z",
       "url": "https://www.rotary.org/en/articles/2026/11/museum-worthy"
-    },
-    {
-      "id": "ri-9eacfc452817754f",
-      "title": "Rotary projects around the globe – November 2026",
-      "publishedAt": "2026-11-11T09:48:00.000Z",
-      "url": "https://www.rotary.org/en/articles/2026/11/rotary-projects-around-globe-november-2026"
     }
   ]
 }

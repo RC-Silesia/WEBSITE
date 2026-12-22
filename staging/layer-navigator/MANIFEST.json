@@ -15,8 +15,8 @@
     },
     {
       "path": "assets/data/rotary-ri-news.json",
-      "bytes": 3163,
-      "sha256": "2637c7aec612113950cf7e9e15dda3747ed64a06b9519554d4ce967d6d9ab84c"
+      "bytes": 3140,
+      "sha256": "4fa42ebe4409a94821a4b9c579d2a104a1d4d0cc2177b22c20421182883d1574"
     },
     {
       "path": "assets/docs/Porozumienie_ramowe_RC_Silesia_SOB_D1-D14_ze_statutami_i_analiza.pdf",
@@ -196,7 +196,7 @@
     {
       "path": "index.html",
       "bytes": 12862,
-      "sha256": "4ac33eaa12d6ca51967da1c71ec93ff1c40cb106943d61befc02a992d3dde71a"
+      "sha256": "a3d8ec844e2f2d47c783cf00abbfda1ecea16f266ee1cecd96a71c601feb23b9"
     },
     {
       "path": "interactive.css",
@@ -260,8 +260,8 @@
     },
     {
       "path": "rotary-ri-news-data.js",
-      "bytes": 3254,
-      "sha256": "ef829bbbdf33089bbfb4819142941941384a9bce5a5c87f1c6d85d4ba59273af"
+      "bytes": 3231,
+      "sha256": "9ad78f7bcc96f543cedf90a9246b6a25a48470e008283e9d9398c43af25e1c96"
     },
     {
       "path": "rotary-updates-data.js",
